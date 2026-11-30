@@ -9,12 +9,18 @@ app (Vite + React)  →  /api  →  server (Express BFF)  →  gateways  →  mo
 ## Run
 
 ```bash
-npm install
-npm run dev
+docker compose up app server
 ```
 
 - App: http://localhost:5173
 - BFF: http://localhost:3001
+
+Without Docker:
+
+```bash
+npm install
+npm run dev
+```
 
 ## Layout
 
