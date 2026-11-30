@@ -38,6 +38,16 @@ export function parseAccountNumber(value: unknown): string {
   return raw
 }
 
+export function parseOptionalLimit(value: unknown): number | undefined {
+  const raw = readString(value)
+  if (raw === undefined) return undefined
+  const parsed = Number(raw)
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw new HttpError(400, 'limit must be a positive integer')
+  }
+  return parsed
+}
+
 export function assertPeriodOrder(from: string, to: string): void {
   if (from > to) {
     throw new HttpError(400, 'from must be on or before to')

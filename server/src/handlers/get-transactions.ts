@@ -2,7 +2,7 @@ import type { Request, Response } from 'express'
 import type { Gateways } from '../gateways/index.js'
 import { HttpError } from '../lib/async-handler.js'
 import { loadTransactions, resolveAccountNumbers } from '../lib/load-transactions.js'
-import { parseAccountNumber, parseOptionalString } from '../lib/parse-query.js'
+import { parseAccountNumber, parseOptionalLimit, parseOptionalString } from '../lib/parse-query.js'
 import { resolvePeriod } from '../lib/resolve-period.js'
 import type { CategoryId, TransactionsResponseDto } from '../types/dto.js'
 
@@ -29,6 +29,7 @@ export function createGetTransactions(gateways: Gateways) {
       const accountNumber = parseAccountNumber(req.query.accountNumber)
       const category = parseOptionalString(req.query.category)
       const q = parseOptionalString(req.query.q)?.toLowerCase()
+      const limit = parseOptionalLimit(req.query.limit)
       const accountNumbers = await resolveAccountNumbers(gateways, accountNumber)
 
       let transactions = await loadTransactions(
@@ -50,7 +51,10 @@ export function createGetTransactions(gateways: Gateways) {
         )
       }
 
-      const body: TransactionsResponseDto = { period, transactions }
+      const body: TransactionsResponseDto = {
+        period,
+        transactions: limit ? transactions.slice(0, limit) : transactions,
+      }
       res.json(body)
     } catch (error) {
       if (error instanceof HttpError) throw error

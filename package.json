@@ -6,7 +6,7 @@
     "server"
   ],
   "scripts": {
-    "dev": "concurrently -n server,app -c blue,green \"npm run dev -w server\" \"npm run dev -w app\"",
+    "dev": "docker compose up app server",
     "build": "npm run build -w server && npm run build -w app",
     "test": "npm run test -w server",
     "lint": "npm run lint -w app"

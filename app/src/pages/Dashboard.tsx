@@ -26,11 +26,11 @@ export function DashboardPage() {
   const theme = useTheme()
   const { owner, from, query } = useWorkspace()
   const overview = useOverview(query)
-  const categories = useCategories(query)
-  const transactions = useTransactions(query)
+  const categories = useCategories({ ...query, limit: 5 })
+  const transactions = useTransactions({ ...query, limit: 8 })
   const search = workspaceSearch(query)
-  const topCategories = categories.data?.categories.slice(0, 5) ?? []
-  const recentTransactions = transactions.data?.transactions.slice(0, 8) ?? []
+  const topCategories = categories.data?.categories ?? []
+  const recentTransactions = transactions.data?.transactions ?? []
 
   const change = overview.data?.spentChangePct ?? null
   const tone = change === null ? 'neutral' : change > 0 ? 'up' : change < 0 ? 'down' : 'neutral'

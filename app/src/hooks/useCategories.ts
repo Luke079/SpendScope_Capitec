@@ -7,5 +7,6 @@ export function useCategories(query: AccountQuery) {
     query.accountNumber,
     query.from,
     query.to,
+    query.limit,
   ])
 }

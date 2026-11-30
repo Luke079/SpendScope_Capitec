@@ -17,19 +17,14 @@ Every gateway invocation is wrapped in `callGateway` (`try/catch` → 502).
 
 ## Run
 
+Everything runs in Docker.
+
 ```bash
 docker compose up app server
 ```
 
-- App: http://localhost:5173
+- App (Vite dev): http://localhost:5173
 - BFF: http://localhost:3001
-
-Without Docker:
-
-```bash
-npm install
-npm run dev
-```
 
 ## Layout
 
@@ -46,7 +41,7 @@ Auth is intentionally out of scope: the BFF serves one mocked customer with two 
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | App + server together |
+| `npm run dev` | `docker compose up app server` |
 | `npm run build` | Production build of both |
 | `npm test` | BFF unit tests (period, aggregation, account-scoped loads) plus period clamping |
 | `npm run lint` | Frontend ESLint |

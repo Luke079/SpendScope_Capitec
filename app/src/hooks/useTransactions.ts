@@ -5,6 +5,6 @@ import { useAsync } from './useAsync.ts'
 export function useTransactions(query: TransactionQuery) {
   return useAsync(
     () => api.getTransactions(query),
-    [query.accountNumber, query.from, query.to, query.category, query.q],
+    [query.accountNumber, query.from, query.to, query.category, query.q, query.limit],
   )
 }

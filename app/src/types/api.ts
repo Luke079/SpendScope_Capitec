@@ -73,6 +73,7 @@ export type AccountQuery = {
   accountNumber: string
   from: string
   to: string
+  limit?: number
 }
 
 export type PeriodQuery = AccountQuery
