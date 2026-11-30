@@ -1,26 +1,8 @@
-import styled from 'styled-components'
-import { usePeriod } from '../context/PeriodContext.tsx'
-
-const Label = styled.label`
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.colors.muted};
-`
-
-const Select = styled.select`
-  min-width: 180px;
-  border: 1px solid ${({ theme }) => theme.colors.line};
-  background: ${({ theme }) => theme.colors.white};
-  color: ${({ theme }) => theme.colors.ink};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  padding: 10px 12px;
-`
+import { useWorkspace } from '../context/WorkspaceContext.tsx'
+import { Label, Select } from './HeaderControl.styled.tsx'
 
 export function PeriodSelect() {
-  const { from, to, options, setPeriod } = usePeriod()
+  const { from, to, options, setPeriod } = useWorkspace()
   const value = `${from}|${to}`
 
   return (

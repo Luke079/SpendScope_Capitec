@@ -9,12 +9,23 @@ export type MerchantCategoryCode =
   | '6010'
   | '5999'
 
-export type GatewayCustomer = {
+export type GatewayOwner = {
   id: string
   firstName: string
   lastName: string
+}
+
+export type GatewayAccountSummary = {
+  customerId: string
   accountNumber: string
   accountName: string
+  product: string
+}
+
+export type GatewayAccountDetail = {
+  accountNumber: string
+  inceptionDate: string
+  status: 'active' | 'closed'
 }
 
 export type GatewayTransaction = {
@@ -29,10 +40,21 @@ export type GatewayTransaction = {
   currency: 'ZAR'
 }
 
-export type CustomerGateway = {
-  get(customerId: string): Promise<GatewayCustomer | null>
+export type OwnerGateway = {
+  get(customerId: string): Promise<GatewayOwner | null>
+}
+
+export type AccountsGateway = {
+  list(customerId: string): Promise<GatewayAccountSummary[]>
+  getDetail(accountNumber: string): Promise<GatewayAccountDetail | null>
+}
+
+export type TransactionListQuery = {
+  accountNumber: string
+  from: string
+  to: string
 }
 
 export type TransactionsGateway = {
-  list(customerId: string): Promise<GatewayTransaction[]>
+  list(query: TransactionListQuery): Promise<GatewayTransaction[]>
 }

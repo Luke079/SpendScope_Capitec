@@ -1,7 +1,11 @@
 import { api } from '../lib/api.ts'
-import type { PeriodQuery } from '../types/api.ts'
+import type { AccountQuery } from '../types/api.ts'
 import { useAsync } from './useAsync.ts'
 
-export function useOverview(query: PeriodQuery) {
-  return useAsync(() => api.getOverview(query), [query.from, query.to])
+export function useOverview(query: AccountQuery) {
+  return useAsync(() => api.getOverview(query), [
+    query.accountNumber,
+    query.from,
+    query.to,
+  ])
 }

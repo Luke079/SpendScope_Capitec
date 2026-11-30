@@ -1,15 +1,18 @@
-import { MockCustomerGateway } from './mock-customer-gateway.js'
+import { MockAccountsGateway } from './mock-accounts-gateway.js'
+import { MockOwnerGateway } from './mock-owner-gateway.js'
 import { MockTransactionsGateway } from './mock-transactions-gateway.js'
-import type { CustomerGateway, TransactionsGateway } from '../types/gateway.js'
+import type { AccountsGateway, OwnerGateway, TransactionsGateway } from '../types/gateway.js'
 
 export type Gateways = {
-  customer: CustomerGateway
+  owner: OwnerGateway
+  accounts: AccountsGateway
   transactions: TransactionsGateway
 }
 
 export function createGateways(): Gateways {
   return {
-    customer: new MockCustomerGateway(),
+    owner: new MockOwnerGateway(),
+    accounts: new MockAccountsGateway(),
     transactions: new MockTransactionsGateway(),
   }
 }

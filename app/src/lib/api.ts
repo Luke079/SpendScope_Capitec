@@ -1,8 +1,8 @@
 import type {
+  AccountQuery,
   CategoriesResponseDto,
-  CustomerDto,
   OverviewDto,
-  PeriodQuery,
+  SessionDto,
   TransactionQuery,
   TransactionsResponseDto,
 } from '../types/api.ts'
@@ -41,11 +41,11 @@ async function getJson<T>(path: string): Promise<T> {
 }
 
 export const api = {
-  getCustomer: () => getJson<CustomerDto>('/api/customer'),
-  getOverview: (query: PeriodQuery) =>
+  getSession: () => getJson<SessionDto>('/api/session'),
+  getOverview: (query: AccountQuery) =>
     getJson<OverviewDto>(`/api/overview${toSearch(query)}`),
   getTransactions: (query: TransactionQuery) =>
     getJson<TransactionsResponseDto>(`/api/transactions${toSearch(query)}`),
-  getCategories: (query: PeriodQuery) =>
+  getCategories: (query: AccountQuery) =>
     getJson<CategoriesResponseDto>(`/api/categories${toSearch(query)}`),
 }

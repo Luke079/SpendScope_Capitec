@@ -38,3 +38,23 @@ export function recentMonthOptions(count = 3, now = new Date()): MonthOption[] {
 export function currentMonthRange(now = new Date()): { from: string; to: string } {
   return monthRange(now.getFullYear(), now.getMonth())
 }
+
+export function monthOptionsFromInception(
+  inceptionDate: string,
+  count = 3,
+  now = new Date(),
+): MonthOption[] {
+  return recentMonthOptions(count, now).filter((option) => option.to >= inceptionDate)
+}
+
+export function clampPeriod(
+  from: string,
+  to: string,
+  options: MonthOption[],
+): { from: string; to: string } {
+  if (options.some((option) => option.from === from && option.to === to)) {
+    return { from, to }
+  }
+  const fallback = options[options.length - 1]
+  return fallback ? { from: fallback.from, to: fallback.to } : { from, to }
+}

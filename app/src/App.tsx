@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from 'styled-components'
 import { AppShell } from './components/layout/AppShell.tsx'
-import { PeriodProvider } from './context/PeriodContext.tsx'
+import { WorkspaceProvider } from './context/WorkspaceContext.tsx'
 import { CategoriesPage } from './pages/Categories.tsx'
 import { DashboardPage } from './pages/Dashboard.tsx'
 import { TransactionsPage } from './pages/Transactions.tsx'
@@ -13,7 +13,7 @@ function App() {
     <ThemeProvider theme={theme}>
       <GlobalStyles />
       <BrowserRouter>
-        <PeriodProvider>
+        <WorkspaceProvider>
           <Routes>
             <Route element={<AppShell />}>
               <Route path="/" element={<DashboardPage />} />
@@ -22,7 +22,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
-        </PeriodProvider>
+        </WorkspaceProvider>
       </BrowserRouter>
     </ThemeProvider>
   )

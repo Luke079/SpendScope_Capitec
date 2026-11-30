@@ -1,5 +1,9 @@
-import type { CustomerDto } from '../types/dto.js'
-import type { GatewayCustomer } from '../types/gateway.js'
+import type { AccountDto, OwnerDto, SessionDto } from '../types/dto.js'
+import type {
+  GatewayAccountDetail,
+  GatewayAccountSummary,
+  GatewayOwner,
+} from '../types/gateway.js'
 
 export function maskAccountNumber(accountNumber: string): string {
   const digits = accountNumber.replace(/\D/g, '')
@@ -8,11 +12,31 @@ export function maskAccountNumber(accountNumber: string): string {
   return `•••• ${last4}`
 }
 
-export function toCustomerDto(customer: GatewayCustomer): CustomerDto {
+export function toOwnerDto(owner: GatewayOwner): OwnerDto {
   return {
-    displayName: `${customer.firstName} ${customer.lastName}`,
-    firstName: customer.firstName,
-    maskedAccount: maskAccountNumber(customer.accountNumber),
-    accountName: customer.accountName,
+    displayName: `${owner.firstName} ${owner.lastName}`,
+    firstName: owner.firstName,
+  }
+}
+
+export function toAccountDto(
+  summary: GatewayAccountSummary,
+  detail: GatewayAccountDetail,
+): AccountDto {
+  return {
+    accountNumber: summary.accountNumber,
+    maskedNumber: maskAccountNumber(summary.accountNumber),
+    accountName: summary.accountName,
+    inceptionDate: detail.inceptionDate,
+  }
+}
+
+export function toSessionDto(
+  owner: GatewayOwner,
+  accounts: Array<{ summary: GatewayAccountSummary; detail: GatewayAccountDetail }>,
+): SessionDto {
+  return {
+    owner: toOwnerDto(owner),
+    accounts: accounts.map(({ summary, detail }) => toAccountDto(summary, detail)),
   }
 }

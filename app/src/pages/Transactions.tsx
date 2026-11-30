@@ -2,10 +2,21 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ErrorState, EmptyState, LoadingState } from '../components/StatusState.tsx'
 import { TransactionTable } from '../components/TransactionTable.tsx'
-import { usePeriod } from '../context/PeriodContext.tsx'
+import { useWorkspace } from '../context/WorkspaceContext.tsx'
 import { useTransactions } from '../hooks/useTransactions.ts'
+import { workspaceSearch } from '../lib/workspace-search.ts'
 import type { CategoryId } from '../types/api.ts'
-import { Control, Field, Filters, Panel, PanelHeader, SelectControl, Stack } from './pages.styled.tsx'
+import {
+  Control,
+  Field,
+  Filters,
+  PageHeading,
+  Panel,
+  PanelHeader,
+  SelectControl,
+  Stack,
+  TextLink,
+} from './pages.styled.tsx'
 
 const CATEGORY_OPTIONS: Array<{ value: '' | CategoryId; label: string }> = [
   { value: '', label: 'All categories' },
@@ -25,18 +36,18 @@ function isCategoryId(value: string): value is CategoryId {
 }
 
 export function TransactionsPage() {
-  const { from, to } = usePeriod()
+  const { query } = useWorkspace()
   const [params, setParams] = useSearchParams()
   const categoryParam = params.get('category') ?? ''
   const q = params.get('q') ?? ''
   const category = isCategoryId(categoryParam) ? categoryParam : undefined
-  const periodQuery = `from=${from}&to=${to}`
+  const search = workspaceSearch(query)
 
-  const query = useMemo(
-    () => ({ from, to, category, q: q || undefined }),
-    [category, from, q, to],
+  const transactionQuery = useMemo(
+    () => ({ ...query, category, q: q || undefined }),
+    [category, q, query],
   )
-  const { data, error, loading } = useTransactions(query)
+  const { data, error, loading } = useTransactions(transactionQuery)
 
   const updateParam = (key: string, value: string) => {
     setParams(
@@ -44,8 +55,9 @@ export function TransactionsPage() {
         const next = new URLSearchParams(current)
         if (value) next.set(key, value)
         else next.delete(key)
-        next.set('from', from)
-        next.set('to', to)
+        next.set('account', query.accountNumber)
+        next.set('from', query.from)
+        next.set('to', query.to)
         return next
       },
       { replace: true },
@@ -54,9 +66,13 @@ export function TransactionsPage() {
 
   return (
     <Stack>
+      <PageHeading>
+        <TextLink to={`/?${search}`}>Back to overview</TextLink>
+        <h1>Transactions</h1>
+      </PageHeading>
       <Panel>
         <PanelHeader>
-          <h2>Transactions</h2>
+          <h2>Filters</h2>
         </PanelHeader>
         <Filters
           onSubmit={(event) => {
@@ -95,7 +111,7 @@ export function TransactionsPage() {
       ) : null}
       {!loading && data && data.transactions.length > 0 ? (
         <Panel>
-          <TransactionTable transactions={data.transactions} periodQuery={periodQuery} />
+          <TransactionTable transactions={data.transactions} periodQuery={search} />
         </Panel>
       ) : null}
     </Stack>

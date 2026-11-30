@@ -387,7 +387,7 @@
   {
     "id": "txn_045",
     "customerId": "cust_thandi_nkosi",
-    "accountId": "acc_global_one",
+    "accountId": "acc_live_better",
     "postedAt": "2026-10-17T12:10:00.000Z",
     "merchant": "Dis-Chem",
     "description": "Prescription",
@@ -420,7 +420,7 @@
   {
     "id": "txn_046",
     "customerId": "cust_thandi_nkosi",
-    "accountId": "acc_global_one",
+    "accountId": "acc_live_better",
     "postedAt": "2026-10-22T18:05:00.000Z",
     "merchant": "Uber Eats",
     "description": "Lunch",
@@ -475,7 +475,7 @@
   {
     "id": "txn_047",
     "customerId": "cust_thandi_nkosi",
-    "accountId": "acc_global_one",
+    "accountId": "acc_live_better",
     "postedAt": "2026-10-28T10:40:00.000Z",
     "merchant": "Mr Price Sport",
     "description": "Running shoes",
@@ -563,7 +563,7 @@
   {
     "id": "txn_066",
     "customerId": "cust_thandi_nkosi",
-    "accountId": "acc_global_one",
+    "accountId": "acc_live_better",
     "postedAt": "2026-11-04T09:12:00.000Z",
     "merchant": "Pick n Pay Express",
     "description": "Milk and bread",
@@ -651,7 +651,7 @@
   {
     "id": "txn_069",
     "customerId": "cust_thandi_nkosi",
-    "accountId": "acc_global_one",
+    "accountId": "acc_live_better",
     "postedAt": "2026-11-15T08:05:00.000Z",
     "merchant": "Discovery Vitality",
     "description": "Pharmacy claim copay",
@@ -684,7 +684,7 @@
   {
     "id": "txn_070",
     "customerId": "cust_thandi_nkosi",
-    "accountId": "acc_global_one",
+    "accountId": "acc_live_better",
     "postedAt": "2026-11-19T19:10:00.000Z",
     "merchant": "Takealot",
     "description": "Kitchen mixer",
@@ -778,6 +778,50 @@
     "description": "Top-up shop",
     "merchantCategoryCode": "5411",
     "amountCents": -26740,
+    "currency": "ZAR"
+  },
+  {
+    "id": "txn_072",
+    "customerId": "cust_thandi_nkosi",
+    "accountId": "acc_live_better",
+    "postedAt": "2026-10-02T09:00:00.000Z",
+    "merchant": "Capitec Bank",
+    "description": "Opening deposit — Live Better",
+    "merchantCategoryCode": "6010",
+    "amountCents": 500000,
+    "currency": "ZAR"
+  },
+  {
+    "id": "txn_073",
+    "customerId": "cust_thandi_nkosi",
+    "accountId": "acc_live_better",
+    "postedAt": "2026-10-31T00:05:00.000Z",
+    "merchant": "Capitec Bank",
+    "description": "Live Better interest",
+    "merchantCategoryCode": "6010",
+    "amountCents": 1840,
+    "currency": "ZAR"
+  },
+  {
+    "id": "txn_074",
+    "customerId": "cust_thandi_nkosi",
+    "accountId": "acc_live_better",
+    "postedAt": "2026-11-25T08:15:00.000Z",
+    "merchant": "Capitec Bank",
+    "description": "Transfer from Global One",
+    "merchantCategoryCode": "6010",
+    "amountCents": 150000,
+    "currency": "ZAR"
+  },
+  {
+    "id": "txn_075",
+    "customerId": "cust_thandi_nkosi",
+    "accountId": "acc_live_better",
+    "postedAt": "2026-11-30T00:05:00.000Z",
+    "merchant": "Capitec Bank",
+    "description": "Live Better interest",
+    "merchantCategoryCode": "6010",
+    "amountCents": 2120,
     "currency": "ZAR"
   }
 ]

@@ -3,15 +3,19 @@ import { CategoryChart } from '../components/CategoryChart.tsx'
 import { KpiCard } from '../components/KpiCard.tsx'
 import { ErrorState, LoadingState } from '../components/StatusState.tsx'
 import { TransactionTable } from '../components/TransactionTable.tsx'
-import { usePeriod } from '../context/PeriodContext.tsx'
+import { useWorkspace } from '../context/WorkspaceContext.tsx'
+import { useCategories } from '../hooks/useCategories.ts'
 import { useOverview } from '../hooks/useOverview.ts'
-import { formatPct, formatZar } from '../lib/format.ts'
+import { useTransactions } from '../hooks/useTransactions.ts'
+import { formatMonthYear, formatPct, formatZar } from '../lib/format.ts'
+import { workspaceSearch } from '../lib/workspace-search.ts'
 import {
   AmountCol,
   BarFill,
   BarTrack,
   CategoryRow,
   Grid,
+  PageHeading,
   Panel,
   PanelHeader,
   Stack,
@@ -20,50 +24,79 @@ import {
 
 export function DashboardPage() {
   const theme = useTheme()
-  const { from, to } = usePeriod()
-  const { data, error, loading } = useOverview({ from, to })
-  const periodQuery = `from=${from}&to=${to}`
+  const { owner, from, query } = useWorkspace()
+  const overview = useOverview(query)
+  const categories = useCategories(query)
+  const transactions = useTransactions(query)
+  const search = workspaceSearch(query)
+  const topCategories = categories.data?.categories.slice(0, 5) ?? []
+  const recentTransactions = transactions.data?.transactions.slice(0, 8) ?? []
 
-  if (loading) return <LoadingState label="Loading overview" />
-  if (error || !data) return <ErrorState message={error ?? 'Could not load overview'} />
-
-  const change = data.spentChangePct
+  const change = overview.data?.spentChangePct ?? null
   const tone = change === null ? 'neutral' : change > 0 ? 'up' : change < 0 ? 'down' : 'neutral'
   const hint =
-    change === null
+    !overview.data || change === null
       ? 'No spend in the previous period'
-      : `${formatPct(change)} vs ${formatZar(data.previousTotalSpent)} last period`
+      : `${formatPct(change)} vs ${formatZar(overview.data.previousTotalSpent)} last period`
 
   return (
     <Stack>
-      <Grid>
-        <KpiCard label="Spent" value={formatZar(data.totalSpent)} hint={hint} tone={tone} />
-        <KpiCard label="Money in" value={formatZar(data.totalInflow)} hint="Salary and credits" />
-        <KpiCard
-          label="Previous period"
-          value={formatZar(data.previousTotalSpent)}
-          hint="Same calendar month before this one"
-        />
-      </Grid>
+      <PageHeading>
+        <h1>{owner ? `Hello, ${owner.firstName}` : 'SpendScope'}</h1>
+        <p>Spending insights for {formatMonthYear(from)}</p>
+      </PageHeading>
+
+      {overview.loading ? <LoadingState label="Loading overview" /> : null}
+      {overview.error ? (
+        <ErrorState message={overview.error} />
+      ) : null}
+      {overview.data ? (
+        <Grid>
+          <KpiCard
+            label="Spent"
+            value={formatZar(overview.data.totalSpent)}
+            hint={hint}
+            tone={tone}
+          />
+          <KpiCard
+            label="Money in"
+            value={formatZar(overview.data.totalInflow)}
+            hint="Salary and credits"
+          />
+          <KpiCard
+            label="Previous period"
+            value={formatZar(overview.data.previousTotalSpent)}
+            hint="Same calendar month before this one"
+          />
+        </Grid>
+      ) : null}
 
       <Grid $cols={2}>
         <Panel>
           <PanelHeader>
             <h2>Spend by category</h2>
-            <TextLink to={`/categories?${periodQuery}`}>See all</TextLink>
+            <TextLink to={`/categories?${search}`}>See all</TextLink>
           </PanelHeader>
-          {data.topCategories.length === 0 ? (
+          {categories.loading ? <LoadingState label="Loading categories" /> : null}
+          {categories.error ? <ErrorState message={categories.error} /> : null}
+          {!categories.loading && !categories.error && topCategories.length === 0 ? (
             <p>No spending in this period.</p>
-          ) : (
-            <CategoryChart categories={data.topCategories} />
-          )}
+          ) : null}
+          {topCategories.length > 0 ? (
+            <CategoryChart categories={topCategories} periodQuery={search} />
+          ) : null}
         </Panel>
         <Panel>
           <PanelHeader>
             <h2>Top categories</h2>
           </PanelHeader>
-          {data.topCategories.map((row) => (
-            <CategoryRow key={row.category} to={`/transactions?${periodQuery}&category=${row.category}`}>
+          {categories.loading ? <LoadingState label="Loading categories" /> : null}
+          {categories.error ? <ErrorState message={categories.error} /> : null}
+          {topCategories.map((row) => (
+            <CategoryRow
+              key={row.category}
+              to={`/transactions?${workspaceSearch(query, { category: row.category })}`}
+            >
               <div>
                 <strong>{row.label}</strong>
                 <span>{row.percent.toFixed(0)}% of spend</span>
@@ -80,9 +113,16 @@ export function DashboardPage() {
       <Panel>
         <PanelHeader>
           <h2>Recent transactions</h2>
-          <TextLink to={`/transactions?${periodQuery}`}>View all</TextLink>
+          <TextLink to={`/transactions?${search}`}>View all</TextLink>
         </PanelHeader>
-        <TransactionTable transactions={data.recentTransactions} periodQuery={periodQuery} />
+        {transactions.loading ? <LoadingState label="Loading transactions" /> : null}
+        {transactions.error ? <ErrorState message={transactions.error} /> : null}
+        {!transactions.loading && !transactions.error && recentTransactions.length === 0 ? (
+          <p>No transactions in this period.</p>
+        ) : null}
+        {recentTransactions.length > 0 ? (
+          <TransactionTable transactions={recentTransactions} periodQuery={search} />
+        ) : null}
       </Panel>
     </Stack>
   )

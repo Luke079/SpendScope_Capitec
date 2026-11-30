@@ -19,6 +19,24 @@ export const Panel = styled.section`
   min-width: 0;
 `
 
+export const PageHeading = styled.div`
+  a {
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-size: 28px;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  p {
+    color: ${({ theme }) => theme.colors.muted};
+    margin-top: 4px;
+  }
+`
+
 export const PanelHeader = styled.div`
   display: flex;
   justify-content: space-between;

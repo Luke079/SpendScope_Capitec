@@ -1,6 +1,8 @@
 import { HttpError } from './async-handler.js'
 import { isIsoDate } from './period.js'
 
+export const ALL_ACCOUNTS = 'all'
+
 function readString(value: unknown): string | undefined {
   if (typeof value !== 'string') return undefined
   const trimmed = value.trim()
@@ -16,8 +18,24 @@ export function parseOptionalDate(value: unknown, name: string): string | undefi
   return raw
 }
 
+export function parseRequiredDate(value: unknown, name: string): string {
+  const parsed = parseOptionalDate(value, name)
+  if (!parsed) {
+    throw new HttpError(400, `${name} is required`)
+  }
+  return parsed
+}
+
 export function parseOptionalString(value: unknown): string | undefined {
   return readString(value)
+}
+
+export function parseAccountNumber(value: unknown): string {
+  const raw = readString(value)
+  if (!raw) {
+    throw new HttpError(400, 'accountNumber is required')
+  }
+  return raw
 }
 
 export function assertPeriodOrder(from: string, to: string): void {

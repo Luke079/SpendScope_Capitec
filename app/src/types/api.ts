@@ -14,11 +14,21 @@ export type PeriodDto = {
   to: string
 }
 
-export type CustomerDto = {
+export type OwnerDto = {
   displayName: string
   firstName: string
-  maskedAccount: string
+}
+
+export type AccountDto = {
+  accountNumber: string
+  maskedNumber: string
   accountName: string
+  inceptionDate: string
+}
+
+export type SessionDto = {
+  owner: OwnerDto
+  accounts: AccountDto[]
 }
 
 export type TransactionDto = {
@@ -46,8 +56,6 @@ export type OverviewDto = {
   totalInflow: number
   previousTotalSpent: number
   spentChangePct: number | null
-  topCategories: CategoryTotalDto[]
-  recentTransactions: TransactionDto[]
 }
 
 export type TransactionsResponseDto = {
@@ -61,12 +69,15 @@ export type CategoriesResponseDto = {
   categories: CategoryTotalDto[]
 }
 
-export type PeriodQuery = {
+export type AccountQuery = {
+  accountNumber: string
   from: string
   to: string
 }
 
-export type TransactionQuery = PeriodQuery & {
+export type PeriodQuery = AccountQuery
+
+export type TransactionQuery = AccountQuery & {
   category?: CategoryId
   q?: string
 }
