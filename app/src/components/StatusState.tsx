@@ -8,26 +8,34 @@ const Box = styled.div<{ $tone?: 'default' | 'error' }>`
   box-shadow: ${({ theme }) => theme.shadows.card};
 `
 
-const Pulse = styled.div`
-  background: ${({ theme }) => theme.colors.white};
-  border-radius: ${({ theme }) => theme.radius.md};
+const SpinnerWrap = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 120px;
-  box-shadow: ${({ theme }) => theme.shadows.card};
-  animation: pulse 1.2s ease-in-out infinite;
+`
 
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 0.55;
-    }
-    50% {
-      opacity: 1;
+const Spinner = styled.div`
+  width: 32px;
+  height: 32px;
+  border: 3px solid ${({ theme }) => `${theme.colors.danger}33`};
+  border-top-color: ${({ theme }) => theme.colors.danger};
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
     }
   }
 `
 
 export function LoadingState({ label = 'Loading' }: { label?: string }) {
-  return <Pulse aria-label={label} />
+  return (
+    <SpinnerWrap aria-label={label} role="status">
+      <Spinner />
+    </SpinnerWrap>
+  )
 }
 
 export function ErrorState({ message }: { message: string }) {
