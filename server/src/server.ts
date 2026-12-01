@@ -1,16 +1,14 @@
 import cors from 'cors'
 import express from 'express'
 import { config } from './config.js'
-import { createGateways } from './gateways/index.js'
 import { HttpError } from './lib/async-handler.js'
 import { createApiRouter } from './routes/api.js'
 
 const app = express()
-const gateways = createGateways()
 
 app.use(cors({ origin: true }))
 app.use(express.json())
-app.use('/api', createApiRouter(gateways))
+app.use('/api', createApiRouter())
 
 function errorHandler(
   error: unknown,

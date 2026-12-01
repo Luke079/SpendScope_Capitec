@@ -39,22 +39,3 @@ export type GatewayTransaction = {
   amountCents: number
   currency: 'ZAR'
 }
-
-export type OwnerGateway = {
-  get(customerId: string): Promise<GatewayOwner | null>
-}
-
-export type AccountsGateway = {
-  list(customerId: string): Promise<GatewayAccountSummary[]>
-  getDetail(accountNumber: string): Promise<GatewayAccountDetail | null>
-}
-
-export type TransactionListQuery = {
-  accountNumber: string
-  from: string
-  to: string
-}
-
-export type TransactionsGateway = {
-  list(query: TransactionListQuery): Promise<GatewayTransaction[]>
-}

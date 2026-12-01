@@ -18,7 +18,8 @@ export const Header = styled.header`
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
+  overflow: visible;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     padding: 20px 16px;
