@@ -47,12 +47,19 @@ describe('dashboard', () => {
       }
     } catch {
       throw new Error(
-        `SpendScope is not running at ${BASE_URL}. Start the stack with npm run dev, then re-run npm run test:e2e.`,
+        `SpendScope is not running at ${BASE_URL}. Run docker compose run acceptance, which starts the UI.`,
       )
     }
 
     browser = await puppeteer.launch({
       headless: true,
+      executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined,
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--font-render-hinting=none',
+      ],
       defaultViewport: { width: 1280, height: 800, deviceScaleFactor: 1 },
     })
     page = await browser.newPage()

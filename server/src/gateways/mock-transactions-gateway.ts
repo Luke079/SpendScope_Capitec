@@ -13,7 +13,7 @@ const ACCOUNT_IDS: Record<string, string> = {
 
 const transactions = loadJson<GatewayTransaction[]>(
   import.meta.url,
-  '../mocks/transactions.json',
+  '../fixtures/transactions.json',
 )
 
 export class MockTransactionsGateway implements TransactionsGateway {

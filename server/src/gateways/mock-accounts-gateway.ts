@@ -5,10 +5,10 @@ import type {
   GatewayAccountSummary,
 } from '../types/gateway.js'
 
-const accounts = loadJson<GatewayAccountSummary[]>(import.meta.url, '../mocks/accounts.json')
+const accounts = loadJson<GatewayAccountSummary[]>(import.meta.url, '../fixtures/accounts.json')
 const details = loadJson<GatewayAccountDetail[]>(
   import.meta.url,
-  '../mocks/account-details.json',
+  '../fixtures/account-details.json',
 )
 
 export class MockAccountsGateway implements AccountsGateway {

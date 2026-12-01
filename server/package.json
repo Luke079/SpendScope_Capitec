@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc && mkdir -p dist/mocks && cp src/mocks/*.json dist/mocks/",
+    "build": "tsc && mkdir -p dist/fixtures && cp src/fixtures/*.json dist/fixtures/",
     "start": "node dist/server.js",
     "test": "tsx --test src/mappers/aggregate.test.ts src/lib/period.test.ts src/lib/load-transactions.test.ts ../app/src/lib/period.test.ts"
   },
