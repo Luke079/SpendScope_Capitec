@@ -44,4 +44,25 @@ Auth is intentionally out of scope: the BFF serves one mocked customer with two 
 | `npm run dev` | `docker compose up app server` |
 | `npm run build` | Production build of both |
 | `npm test` | BFF unit tests (period, aggregation, account-scoped loads) plus period clamping |
+| `npm run test:e2e` | Dashboard visual snapshot (Jest + Puppeteer). Stack must already be running |
 | `npm run lint` | Frontend ESLint |
+
+## Tests
+
+Unit tests do not start the app:
+
+```bash
+npm test
+```
+
+Visual e2e hits the running UI at http://localhost:5173 (override with `BASE_URL`) and intercepts the four dashboard BFF calls with fixtures in `app/e2e/fixtures/bff-responses.ts`. Start the stack first (`npm run dev`), then:
+
+```bash
+npm run test:e2e
+```
+
+The first run writes `app/e2e/__image_snapshots__/dashboard-loaded.png`. Later runs compare against that baseline. Update it after an intentional UI change:
+
+```bash
+npm run test:e2e -- -- -u
+```

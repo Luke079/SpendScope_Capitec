@@ -40,9 +40,9 @@ export function DashboardPage() {
       : `${formatPct(change)} vs ${formatZar(overview.data.previousTotalSpent)} last period`
 
   return (
-    <Stack>
+    <Stack data-qa="page-dashboard">
       <PageHeading>
-        <h1>{owner ? `Hello, ${owner.firstName}` : 'SpendScope'}</h1>
+        <h1 data-qa="heading-dashboard">{owner ? `Hello, ${owner.firstName}` : 'SpendScope'}</h1>
         <p>Spending insights for {formatMonthYear(from)}</p>
       </PageHeading>
 
@@ -75,7 +75,9 @@ export function DashboardPage() {
         <Panel>
           <PanelHeader>
             <h2>Spend by category</h2>
-            <TextLink to={`/categories?${search}`}>See all</TextLink>
+            <TextLink data-qa="button-see-all-categories" to={`/categories?${search}`}>
+              See all
+            </TextLink>
           </PanelHeader>
           {categories.loading ? <LoadingState label="Loading categories" /> : null}
           {categories.error ? <ErrorState message={categories.error} /> : null}
@@ -113,7 +115,9 @@ export function DashboardPage() {
       <Panel>
         <PanelHeader>
           <h2>Recent transactions</h2>
-          <TextLink to={`/transactions?${search}`}>View all</TextLink>
+          <TextLink data-qa="button-view-all-transactions" to={`/transactions?${search}`}>
+            View all
+          </TextLink>
         </PanelHeader>
         {transactions.loading ? <LoadingState label="Loading transactions" /> : null}
         {transactions.error ? <ErrorState message={transactions.error} /> : null}

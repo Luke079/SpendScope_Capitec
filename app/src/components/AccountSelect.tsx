@@ -11,6 +11,7 @@ export function AccountSelect() {
       <Select
         value={accountNumber}
         onChange={(event) => setAccount(event.target.value)}
+        data-qa="select-account"
       >
         <option value={ALL_ACCOUNTS}>All accounts</option>
         {accounts.map((account) => (

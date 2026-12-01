@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 .DS_Store
+**/__diff_output__/
 
 # Editor directories and files
 .vscode/*

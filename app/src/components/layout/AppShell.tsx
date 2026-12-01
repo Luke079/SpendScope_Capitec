@@ -24,7 +24,9 @@ export function AppShell() {
     <Shell>
       <Header>
         <Brand>
-          <BrandName to={`/?${search}`}>SpendScope</BrandName>
+          <BrandName data-qa="button-home" to={`/?${search}`}>
+            SpendScope
+          </BrandName>
           <PoweredBy>
             <span>powered by</span>
             <CapitecLogo src={capitecLogo} alt="Capitec Bank" width={300} height={52} />

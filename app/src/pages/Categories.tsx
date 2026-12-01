@@ -25,10 +25,12 @@ export function CategoriesPage() {
   const search = workspaceSearch(query)
 
   return (
-    <Stack>
+    <Stack data-qa="page-categories">
       <PageHeading>
-        <TextLink to={`/?${search}`}>Back to overview</TextLink>
-        <h1>Categories</h1>
+        <TextLink data-qa="button-back-overview" to={`/?${search}`}>
+          Back to overview
+        </TextLink>
+        <h1 data-qa="heading-categories">Categories</h1>
       </PageHeading>
       {loading ? <LoadingState label="Loading categories" /> : null}
       {error || (!loading && !data) ? (

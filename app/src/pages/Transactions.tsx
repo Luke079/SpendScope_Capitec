@@ -65,10 +65,12 @@ export function TransactionsPage() {
   }
 
   return (
-    <Stack>
+    <Stack data-qa="page-transactions">
       <PageHeading>
-        <TextLink to={`/?${search}`}>Back to overview</TextLink>
-        <h1>Transactions</h1>
+        <TextLink data-qa="button-back-overview" to={`/?${search}`}>
+          Back to overview
+        </TextLink>
+        <h1 data-qa="heading-transactions">Transactions</h1>
       </PageHeading>
       <Panel>
         <PanelHeader>
@@ -86,6 +88,7 @@ export function TransactionsPage() {
               placeholder="Merchant or description"
               value={q}
               onChange={(event) => updateParam('q', event.target.value)}
+              data-qa="input-search"
             />
           </Field>
           <Field>
@@ -93,6 +96,7 @@ export function TransactionsPage() {
             <SelectControl
               value={category ?? ''}
               onChange={(event) => updateParam('category', event.target.value)}
+              data-qa="select-category"
             >
               {CATEGORY_OPTIONS.map((option) => (
                 <option key={option.label} value={option.value}>

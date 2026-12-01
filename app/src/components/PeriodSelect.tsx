@@ -14,6 +14,7 @@ export function PeriodSelect() {
           const [nextFrom, nextTo] = event.target.value.split('|')
           if (nextFrom && nextTo) setPeriod(nextFrom, nextTo)
         }}
+        data-qa="select-period"
       >
         {options.map((option) => (
           <option key={option.from} value={`${option.from}|${option.to}`}>
