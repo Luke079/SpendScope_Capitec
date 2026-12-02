@@ -1,8 +1,8 @@
-import { useWorkspace } from '../context/WorkspaceContext.tsx'
+import { useApp } from '../context/AppContext.tsx'
 import { DropdownSelect } from './DropdownSelect.tsx'
 
 export function PeriodSelect() {
-  const { from, to, options, setPeriod } = useWorkspace()
+  const { from, to, options, setPeriod } = useApp()
   const value = `${from}|${to}`
 
   return (

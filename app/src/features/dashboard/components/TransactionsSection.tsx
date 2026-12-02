@@ -1,12 +1,16 @@
-import { ErrorState, LoadingState } from "../../../components/StatusState.tsx";
-import { TransactionTable } from "../../../components/TransactionTable.tsx";
-import { useWorkspace } from "../../../context/WorkspaceContext.tsx";
+import { ErrorState, LoadingState } from "../../../shared/StatusState.tsx";
+import { TransactionTable } from "../../../shared/TransactionTable.tsx";
+import { useApp } from "../../../context/AppContext.tsx";
 import { useTransactions } from "../../../hooks/useTransactions.ts";
 import { workspaceSearch } from "../../../lib/workspace-search.ts";
-import { Panel, PanelHeader, TextLink } from "../../../shared/pages.styled.tsx";
+import {
+  Panel,
+  PanelHeader,
+  TextLink,
+} from "../../../shared/styles/pages.styled.tsx";
 
 export function TransactionsSection() {
-  const { query } = useWorkspace();
+  const { query } = useApp();
   const transactions = useTransactions({ ...query, limit: 8 });
   const search = workspaceSearch(query);
   const recentTransactions = transactions.data?.transactions ?? [];

@@ -1,7 +1,7 @@
 import { useTheme } from "styled-components";
-import { CategoryChart } from "../../../components/CategoryChart.tsx";
-import { ErrorState, LoadingState } from "../../../components/StatusState.tsx";
-import { useWorkspace } from "../../../context/WorkspaceContext.tsx";
+import { CategoryChart } from "../../../shared/CategoryChart.tsx";
+import { ErrorState, LoadingState } from "../../../shared/StatusState.tsx";
+import { useApp } from "../../../context/AppContext.tsx";
 import { useCategories } from "../../../hooks/useCategories.ts";
 import { formatZar } from "../../../lib/format.ts";
 import { workspaceSearch } from "../../../lib/workspace-search.ts";
@@ -14,11 +14,11 @@ import {
   Panel,
   PanelHeader,
   TextLink,
-} from "../../../shared/pages.styled.tsx";
+} from "../../../shared/styles/pages.styled.tsx";
 
 export function CategoriesSection() {
   const theme = useTheme();
-  const { query } = useWorkspace();
+  const { query } = useApp();
   const categories = useCategories({ ...query, limit: 5 });
   const search = workspaceSearch(query);
   const topCategories = categories.data?.categories ?? [];

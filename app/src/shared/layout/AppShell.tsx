@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import capitecLogo from "../../assets/capitec-logo.png";
-import { useWorkspace } from "../../context/WorkspaceContext.tsx";
+import { useApp } from "../../context/AppContext.tsx";
 import { workspaceSearch } from "../../lib/workspace-search.ts";
 import { AccountSelect } from "../AccountSelect.tsx";
 import { PeriodSelect } from "../PeriodSelect.tsx";
@@ -17,8 +17,8 @@ import {
 } from "./AppShell.styled.tsx";
 
 export function AppShell() {
-  const workspace = useWorkspace();
-  const search = workspaceSearch(workspace.query);
+  const app = useApp();
+  const search = workspaceSearch(app.query);
 
   return (
     <Shell>
@@ -32,7 +32,7 @@ export function AppShell() {
             <CapitecLogo src={capitecLogo} alt="Capitec Bank" width={300} height={52} />
           </PoweredBy>
         </Brand>
-        {workspace.ready ? (
+        {app.ready ? (
           <HeaderFilters>
             <AccountSelect />
             <PeriodSelect />
@@ -40,11 +40,11 @@ export function AppShell() {
         ) : null}
       </Header>
       <Main>
-        {workspace.loading ? <LoadingState label="Loading accounts" /> : null}
-        {workspace.error ? (
-          <ErrorState onRetry={workspace.retry} />
+        {app.loading ? <LoadingState label="Loading accounts" /> : null}
+        {app.error ? (
+          <ErrorState onRetry={app.retry} />
         ) : null}
-        {workspace.ready ? <Outlet /> : null}
+        {app.ready ? <Outlet /> : null}
       </Main>
     </Shell>
   );

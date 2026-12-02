@@ -1,12 +1,12 @@
-import { KpiCard } from "../../../components/KpiCard.tsx";
-import { ErrorState, LoadingState } from "../../../components/StatusState.tsx";
-import { useWorkspace } from "../../../context/WorkspaceContext.tsx";
+import { ErrorState, LoadingState } from "../../../shared/StatusState.tsx";
+import { KpiCard } from "./KpiCard.tsx";
+import { useApp } from "../../../context/AppContext.tsx";
 import { useOverview } from "../../../hooks/useOverview.ts";
 import { formatPct, formatZar } from "../../../lib/format.ts";
-import { Grid, Stack } from "../../../shared/pages.styled.tsx";
+import { Grid, Stack } from "../../../shared/styles/pages.styled.tsx";
 
 export function InsightsSection() {
-  const { query } = useWorkspace();
+  const { query } = useApp();
   const overview = useOverview(query);
 
   const change = overview.data?.spentChangePct ?? null;

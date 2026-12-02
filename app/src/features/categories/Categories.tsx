@@ -1,11 +1,11 @@
 import { useTheme } from "styled-components";
-import { CategoryChart } from "../../components/CategoryChart.tsx";
+import { CategoryChart } from "../../shared/CategoryChart.tsx";
 import {
   ErrorState,
   EmptyState,
   LoadingState,
-} from "../../components/StatusState.tsx";
-import { useWorkspace } from "../../context/WorkspaceContext.tsx";
+} from "../../shared/StatusState.tsx";
+import { useApp } from "../../context/AppContext.tsx";
 import { useCategories } from "../../hooks/useCategories.ts";
 import { formatZar } from "../../lib/format.ts";
 import { workspaceSearch } from "../../lib/workspace-search.ts";
@@ -20,11 +20,11 @@ import {
   PanelHeader,
   Stack,
   TextLink,
-} from "../../shared/pages.styled.tsx";
+} from "../../shared/styles/pages.styled.tsx";
 
 export function CategoriesPage() {
   const theme = useTheme();
-  const { query } = useWorkspace();
+  const { query } = useApp();
   const { data, error, loading, retry } = useCategories(query);
   const search = workspaceSearch(query);
 

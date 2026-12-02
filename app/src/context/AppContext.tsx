@@ -13,7 +13,7 @@ import {
 import { ALL_ACCOUNTS, inceptionFor } from '../lib/workspace-search.ts'
 import type { AccountDto, AccountQuery, OwnerDto } from '../types/api.ts'
 
-type WorkspaceContextValue = {
+type AppContextValue = {
   loading: boolean
   error: string | null
   ready: boolean
@@ -29,7 +29,7 @@ type WorkspaceContextValue = {
   retry: () => void
 }
 
-const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)
+const AppContext = createContext<AppContextValue | null>(null)
 
 function isKnownAccount(accountNumber: string, accounts: AccountDto[]): boolean {
   return (
@@ -38,7 +38,7 @@ function isKnownAccount(accountNumber: string, accounts: AccountDto[]): boolean 
   )
 }
 
-export function WorkspaceProvider({ children }: { children: ReactNode }) {
+export function AppProvider({ children }: { children: ReactNode }) {
   const session = useAsync(sessionPath(), (options) => api.getSession(options))
   const [params, setParams] = useSearchParams()
   const accounts = useMemo(() => session.data?.accounts ?? [], [session.data])
@@ -81,7 +81,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     )
   }, [accountNumber, params, period.from, period.to, session.data, setParams])
 
-  const value = useMemo<WorkspaceContextValue>(
+  const value = useMemo<AppContextValue>(
     () => ({
       loading: session.loading,
       error: session.error,
@@ -138,13 +138,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     ],
   )
 
-  return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>
 }
 
-export function useWorkspace(): WorkspaceContextValue {
-  const value = useContext(WorkspaceContext)
+export function useApp(): AppContextValue {
+  const value = useContext(AppContext)
   if (!value) {
-    throw new Error('useWorkspace must be used within WorkspaceProvider')
+    throw new Error('useApp must be used within AppProvider')
   }
   return value
 }

@@ -1,9 +1,9 @@
-import { useWorkspace } from '../context/WorkspaceContext.tsx'
+import { useApp } from '../context/AppContext.tsx'
 import { ALL_ACCOUNTS } from '../lib/workspace-search.ts'
 import { DropdownSelect } from './DropdownSelect.tsx'
 
 export function AccountSelect() {
-  const { accountNumber, accounts, setAccount } = useWorkspace()
+  const { accountNumber, accounts, setAccount } = useApp()
 
   return (
     <DropdownSelect

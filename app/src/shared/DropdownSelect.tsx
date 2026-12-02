@@ -8,8 +8,8 @@ import {
   Trigger,
   Value,
   Wrap,
-} from './DropdownSelect.styled.tsx'
-import { Field, Label } from './HeaderControl.styled.tsx'
+} from './styles/DropdownSelect.styled.tsx'
+import { Field, Label } from './styles/HeaderControl.styled.tsx'
 
 export type DropdownOption = {
   value: string

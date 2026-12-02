@@ -4,23 +4,25 @@ import {
   ErrorState,
   EmptyState,
   LoadingState,
-} from "../../components/StatusState.tsx";
-import { TransactionTable } from "../../components/TransactionTable.tsx";
-import { useWorkspace } from "../../context/WorkspaceContext.tsx";
+} from "../../shared/StatusState.tsx";
+import { TransactionTable } from "../../shared/TransactionTable.tsx";
+import { useApp } from "../../context/AppContext.tsx";
 import { useTransactions } from "../../hooks/useTransactions.ts";
 import { workspaceSearch } from "../../lib/workspace-search.ts";
 import type { CategoryId } from "../../types/api.ts";
 import {
-  Control,
-  Field,
-  Filters,
   PageHeading,
   Panel,
   PanelHeader,
-  SelectControl,
   Stack,
   TextLink,
-} from "../../shared/pages.styled.tsx";
+} from "../../shared/styles/pages.styled.tsx";
+import {
+  Control,
+  Field,
+  Filters,
+  SelectControl,
+} from "./Transactions.styled.tsx";
 
 const CATEGORY_OPTIONS: Array<{ value: "" | CategoryId; label: string }> = [
   { value: "", label: "All categories" },
@@ -42,7 +44,7 @@ function isCategoryId(value: string): value is CategoryId {
 }
 
 export function TransactionsPage() {
-  const { query } = useWorkspace();
+  const { query } = useApp();
   const [params, setParams] = useSearchParams();
   const categoryParam = params.get("category") ?? "";
   const q = params.get("q") ?? "";

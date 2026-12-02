@@ -8,7 +8,7 @@ app (Vite + React)  →  /api  →  server (Express BFF)  →  mock fixtures
 
 ## Data flow
 
-1. **Session first.** `GET /api/session` loads in `WorkspaceProvider`. Owner, accounts, and inception dates come from the mock fixtures.
+1. **Session first.** `GET /api/session` loads in `AppProvider`. Owner, accounts, and inception dates come from the mock fixtures.
 2. **Context.** Owner, accounts, selected account (`all` or a number), and a period clamped to that account’s inception live in workspace context and the URL (`account`, `from`, `to`).
 3. **Subsequent widgets.** Overview KPIs, categories, and transactions each call their own BFF with `accountNumber` + `from` + `to`. A failed request in one widget does not blank the others.
 4. **Mock data.** Handlers filter the fixture transactions by the selected account and period, then map and aggregate them. Each handler wraps that in try/catch.
