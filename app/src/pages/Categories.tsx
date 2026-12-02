@@ -21,7 +21,7 @@ import {
 export function CategoriesPage() {
   const theme = useTheme()
   const { query } = useWorkspace()
-  const { data, error, loading } = useCategories(query)
+  const { data, error, loading, retry } = useCategories(query)
   const search = workspaceSearch(query)
 
   return (
@@ -34,7 +34,7 @@ export function CategoriesPage() {
       </PageHeading>
       {loading ? <LoadingState label="Loading categories" /> : null}
       {error || (!loading && !data) ? (
-        <ErrorState message={error ?? 'Could not load categories'} />
+        <ErrorState onRetry={retry} />
       ) : null}
       {!loading && data && data.categories.length === 0 ? (
         <EmptyState message="No spending in this period." />

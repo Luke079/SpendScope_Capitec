@@ -1,38 +1,77 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { readCached, type CacheRead } from '../lib/request-cache.ts'
 
 export type AsyncState<T> = {
   data: T | null
   error: string | null
   loading: boolean
+  retry: () => void
 }
 
-export function useAsync<T>(loader: () => Promise<T>, deps: unknown[]): AsyncState<T> {
-  const [state, setState] = useState<AsyncState<T>>({
-    data: null,
-    error: null,
-    loading: true,
-  })
+function viewFromCache<T>(cacheKey: string): Omit<AsyncState<T>, 'retry'> {
+  const cached = readCached<T>(cacheKey)
+  if (cached !== undefined) return { data: cached, error: null, loading: false }
+  return { data: null, error: null, loading: true }
+}
 
-  useEffect(() => {
-    let cancelled = false
+export function useAsync<T>(
+  cacheKey: string,
+  loader: (options?: CacheRead) => Promise<T>,
+): AsyncState<T> {
+  const [trackedKey, setTrackedKey] = useState(cacheKey)
+  const [state, setState] = useState<Omit<AsyncState<T>, 'retry'>>(() => viewFromCache(cacheKey))
+
+  if (trackedKey !== cacheKey) {
+    setTrackedKey(cacheKey)
+    const cached = readCached<T>(cacheKey)
+    if (cached !== undefined) {
+      setState({ data: cached, error: null, loading: false })
+    } else {
+      setState((current) => ({ ...current, loading: true, error: null }))
+    }
+  }
+
+  const loaderRef = useRef(loader)
+  loaderRef.current = loader
+  const requestIdRef = useRef(0)
+  const keyRef = useRef(cacheKey)
+  keyRef.current = cacheKey
+
+  const run = useCallback((options?: CacheRead) => {
+    const key = keyRef.current
+    const requestId = requestIdRef.current + 1
+    requestIdRef.current = requestId
+
+    if (!options?.fresh) {
+      const cached = readCached<T>(key)
+      if (cached !== undefined) {
+        setState({ data: cached, error: null, loading: false })
+        return
+      }
+    }
+
     setState((current) => ({ ...current, loading: true, error: null }))
 
-    loader()
+    loaderRef
+      .current(options)
       .then((data) => {
-        if (!cancelled) setState({ data, error: null, loading: false })
+        if (requestId !== requestIdRef.current || keyRef.current !== key) return
+        setState({ data, error: null, loading: false })
       })
       .catch((caught: unknown) => {
-        if (cancelled) return
+        if (requestId !== requestIdRef.current || keyRef.current !== key) return
         const message = caught instanceof Error ? caught.message : 'Something went wrong'
         setState({ data: null, error: message, loading: false })
       })
+  }, [])
 
-    return () => {
-      cancelled = true
-    }
-    // loader is recreated by callers; deps are the real inputs
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps)
+  useEffect(() => {
+    run()
+  }, [cacheKey, run])
 
-  return state
+  const retry = useCallback(() => {
+    run({ fresh: true })
+  }, [run])
+
+  return { ...state, retry }
 }

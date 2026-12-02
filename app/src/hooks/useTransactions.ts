@@ -1,10 +1,8 @@
-import { api } from '../lib/api.ts'
+import { api, transactionsPath } from '../lib/api.ts'
 import type { TransactionQuery } from '../types/api.ts'
 import { useAsync } from './useAsync.ts'
 
 export function useTransactions(query: TransactionQuery) {
-  return useAsync(
-    () => api.getTransactions(query),
-    [query.accountNumber, query.from, query.to, query.category, query.q, query.limit],
-  )
+  const path = transactionsPath(query)
+  return useAsync(path, (options) => api.getTransactions(query, options))
 }

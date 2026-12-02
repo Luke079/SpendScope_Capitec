@@ -47,7 +47,7 @@ export function TransactionsPage() {
     () => ({ ...query, category, q: q || undefined }),
     [category, q, query],
   )
-  const { data, error, loading } = useTransactions(transactionQuery)
+  const { data, error, loading, retry } = useTransactions(transactionQuery)
 
   const updateParam = (key: string, value: string) => {
     setParams(
@@ -109,7 +109,7 @@ export function TransactionsPage() {
       </Panel>
 
       {loading ? <LoadingState label="Loading transactions" /> : null}
-      {error ? <ErrorState message={error} /> : null}
+      {error ? <ErrorState onRetry={retry} /> : null}
       {!loading && !error && data?.transactions.length === 0 ? (
         <EmptyState message="No transactions match these filters." />
       ) : null}

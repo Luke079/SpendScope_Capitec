@@ -42,7 +42,7 @@ export function AppShell() {
       <Main>
         {workspace.loading ? <LoadingState label="Loading accounts" /> : null}
         {workspace.error ? (
-          <ErrorState message={workspace.error} />
+          <ErrorState onRetry={workspace.retry} />
         ) : null}
         {workspace.ready ? <Outlet /> : null}
       </Main>

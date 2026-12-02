@@ -2,7 +2,7 @@
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useAsync } from '../hooks/useAsync.ts'
-import { api } from '../lib/api.ts'
+import { api, sessionPath } from '../lib/api.ts'
 import {
   clampPeriod,
   currentMonthRange,
@@ -26,6 +26,7 @@ type WorkspaceContextValue = {
   query: AccountQuery
   setAccount: (accountNumber: string) => void
   setPeriod: (from: string, to: string) => void
+  retry: () => void
 }
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null)
@@ -38,7 +39,7 @@ function isKnownAccount(accountNumber: string, accounts: AccountDto[]): boolean 
 }
 
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
-  const session = useAsync(() => api.getSession(), [])
+  const session = useAsync(sessionPath(), (options) => api.getSession(options))
   const [params, setParams] = useSearchParams()
   const accounts = useMemo(() => session.data?.accounts ?? [], [session.data])
 
@@ -121,6 +122,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           { replace: true },
         )
       },
+      retry: session.retry,
     }),
     [
       accountNumber,
@@ -131,6 +133,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       session.data,
       session.error,
       session.loading,
+      session.retry,
       setParams,
     ],
   )
