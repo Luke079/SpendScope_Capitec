@@ -1,5 +1,8 @@
+import path from 'node:path'
 import puppeteer, { type Browser, type HTTPRequest, type Page } from 'puppeteer'
-import { bffMocks } from './fixtures/bff-responses'
+import { bffMocks } from '../fixtures/bff-responses'
+
+const SNAPSHOTS_DIR = path.join(__dirname, '../__image_snapshots__')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173'
 const DASHBOARD_PATH = '/?account=all&from=2026-11-01&to=2026-11-30'
@@ -95,6 +98,7 @@ describe('dashboard', () => {
     const screenshot = await page.screenshot({ fullPage: true })
     expect(screenshot).toMatchImageSnapshot({
       customSnapshotIdentifier: 'dashboard-loaded',
+      customSnapshotsDir: SNAPSHOTS_DIR,
       failureThreshold: 0.01,
       failureThresholdType: 'percent',
     })

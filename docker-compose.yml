@@ -58,7 +58,7 @@ services:
   acceptance:
     profiles: ['acceptance']
     build:
-      context: ./acceptance_tests
+      context: ./acceptance
     shm_size: '1gb'
     init: true
     environment:
@@ -66,7 +66,7 @@ services:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
       PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
     volumes:
-      - ./acceptance_tests:/acceptance
+      - ./acceptance:/acceptance
       - /acceptance/node_modules
     depends_on:
       app:
