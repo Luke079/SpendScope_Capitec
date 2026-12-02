@@ -1,20 +1,27 @@
-import { KpiCard } from '../../components/KpiCard.tsx'
-import { ErrorState, LoadingState } from '../../components/StatusState.tsx'
-import { useWorkspace } from '../../context/WorkspaceContext.tsx'
-import { useOverview } from '../../hooks/useOverview.ts'
-import { formatPct, formatZar } from '../../lib/format.ts'
-import { Grid, Stack } from '../pages.styled.tsx'
+import { KpiCard } from "../../../components/KpiCard.tsx";
+import { ErrorState, LoadingState } from "../../../components/StatusState.tsx";
+import { useWorkspace } from "../../../context/WorkspaceContext.tsx";
+import { useOverview } from "../../../hooks/useOverview.ts";
+import { formatPct, formatZar } from "../../../lib/format.ts";
+import { Grid, Stack } from "../../../shared/pages.styled.tsx";
 
 export function InsightsSection() {
-  const { query } = useWorkspace()
-  const overview = useOverview(query)
+  const { query } = useWorkspace();
+  const overview = useOverview(query);
 
-  const change = overview.data?.spentChangePct ?? null
-  const tone = change === null ? 'neutral' : change > 0 ? 'up' : change < 0 ? 'down' : 'neutral'
+  const change = overview.data?.spentChangePct ?? null;
+  const tone =
+    change === null
+      ? "neutral"
+      : change > 0
+        ? "up"
+        : change < 0
+          ? "down"
+          : "neutral";
   const hint =
     !overview.data || change === null
-      ? 'No spend in the previous period'
-      : `${formatPct(change)} vs ${formatZar(overview.data.previousTotalSpent)} last period`
+      ? "No spend in the previous period"
+      : `${formatPct(change)} vs ${formatZar(overview.data.previousTotalSpent)} last period`;
 
   return (
     <Stack data-qa="section-insights">
@@ -41,5 +48,5 @@ export function InsightsSection() {
         </Grid>
       ) : null}
     </Stack>
-  )
+  );
 }

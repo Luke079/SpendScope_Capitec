@@ -1,9 +1,9 @@
-import { useWorkspace } from '../context/WorkspaceContext.tsx'
-import { formatMonthYear } from '../lib/format.ts'
-import { CategoriesSection } from './dashboard/CategoriesSection.tsx'
-import { InsightsSection } from './dashboard/InsightsSection.tsx'
-import { TransactionsSection } from './dashboard/TransactionsSection.tsx'
-import { PageHeading, Stack } from './pages.styled.tsx'
+import { useWorkspace } from '../../context/WorkspaceContext.tsx'
+import { formatMonthYear } from '../../lib/format.ts'
+import { PageHeading, Stack } from '../../shared/pages.styled.tsx'
+import { CategoriesSection } from './components/CategoriesSection.tsx'
+import { InsightsSection } from './components/InsightsSection.tsx'
+import { TransactionsSection } from './components/TransactionsSection.tsx'
 
 export function DashboardPage() {
   const { owner, from } = useWorkspace()

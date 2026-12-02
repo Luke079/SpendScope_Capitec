@@ -1,0 +1,132 @@
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
+import {
+  ErrorState,
+  EmptyState,
+  LoadingState,
+} from "../../components/StatusState.tsx";
+import { TransactionTable } from "../../components/TransactionTable.tsx";
+import { useWorkspace } from "../../context/WorkspaceContext.tsx";
+import { useTransactions } from "../../hooks/useTransactions.ts";
+import { workspaceSearch } from "../../lib/workspace-search.ts";
+import type { CategoryId } from "../../types/api.ts";
+import {
+  Control,
+  Field,
+  Filters,
+  PageHeading,
+  Panel,
+  PanelHeader,
+  SelectControl,
+  Stack,
+  TextLink,
+} from "../../shared/pages.styled.tsx";
+
+const CATEGORY_OPTIONS: Array<{ value: "" | CategoryId; label: string }> = [
+  { value: "", label: "All categories" },
+  { value: "groceries", label: "Groceries" },
+  { value: "transport", label: "Transport" },
+  { value: "eatingOut", label: "Eating out" },
+  { value: "subscriptions", label: "Subscriptions" },
+  { value: "housing", label: "Housing" },
+  { value: "health", label: "Health" },
+  { value: "shopping", label: "Shopping" },
+  { value: "income", label: "Income" },
+  { value: "other", label: "Other" },
+];
+
+function isCategoryId(value: string): value is CategoryId {
+  return CATEGORY_OPTIONS.some(
+    (option) => option.value === value && option.value !== "",
+  );
+}
+
+export function TransactionsPage() {
+  const { query } = useWorkspace();
+  const [params, setParams] = useSearchParams();
+  const categoryParam = params.get("category") ?? "";
+  const q = params.get("q") ?? "";
+  const category = isCategoryId(categoryParam) ? categoryParam : undefined;
+  const search = workspaceSearch(query);
+
+  const transactionQuery = useMemo(
+    () => ({ ...query, category, q: q || undefined }),
+    [category, q, query],
+  );
+  const { data, error, loading, retry } = useTransactions(transactionQuery);
+
+  const updateParam = (key: string, value: string) => {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        next.set("account", query.accountNumber);
+        next.set("from", query.from);
+        next.set("to", query.to);
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  return (
+    <Stack data-qa="page-transactions">
+      <PageHeading>
+        <TextLink data-qa="button-back-overview" to={`/?${search}`}>
+          Back to overview
+        </TextLink>
+        <h1 data-qa="heading-transactions">Transactions</h1>
+      </PageHeading>
+      <Panel>
+        <PanelHeader>
+          <h2>Filters</h2>
+        </PanelHeader>
+        <Filters
+          onSubmit={(event) => {
+            event.preventDefault();
+          }}
+        >
+          <Field>
+            Search
+            <Control
+              type="search"
+              placeholder="Merchant or description"
+              value={q}
+              onChange={(event) => updateParam("q", event.target.value)}
+              data-qa="input-search"
+            />
+          </Field>
+          <Field>
+            Category
+            <SelectControl
+              value={category ?? ""}
+              onChange={(event) => updateParam("category", event.target.value)}
+              data-qa="select-category"
+            >
+              {CATEGORY_OPTIONS.map((option) => (
+                <option key={option.label} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </SelectControl>
+          </Field>
+        </Filters>
+      </Panel>
+
+      {loading ? <LoadingState label="Loading transactions" /> : null}
+      {error ? <ErrorState onRetry={retry} /> : null}
+      {!loading && !error && data?.transactions.length === 0 ? (
+        <EmptyState message="No transactions match these filters." />
+      ) : null}
+      {!loading && data && data.transactions.length > 0 ? (
+        <Panel>
+          <TransactionTable
+            transactions={data.transactions}
+            periodQuery={search}
+          />
+        </Panel>
+      ) : null}
+    </Stack>
+  );
+}

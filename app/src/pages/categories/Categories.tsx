@@ -1,10 +1,14 @@
-import { useTheme } from 'styled-components'
-import { CategoryChart } from '../components/CategoryChart.tsx'
-import { ErrorState, EmptyState, LoadingState } from '../components/StatusState.tsx'
-import { useWorkspace } from '../context/WorkspaceContext.tsx'
-import { useCategories } from '../hooks/useCategories.ts'
-import { formatZar } from '../lib/format.ts'
-import { workspaceSearch } from '../lib/workspace-search.ts'
+import { useTheme } from "styled-components";
+import { CategoryChart } from "../../components/CategoryChart.tsx";
+import {
+  ErrorState,
+  EmptyState,
+  LoadingState,
+} from "../../components/StatusState.tsx";
+import { useWorkspace } from "../../context/WorkspaceContext.tsx";
+import { useCategories } from "../../hooks/useCategories.ts";
+import { formatZar } from "../../lib/format.ts";
+import { workspaceSearch } from "../../lib/workspace-search.ts";
 import {
   AmountCol,
   BarFill,
@@ -16,13 +20,13 @@ import {
   PanelHeader,
   Stack,
   TextLink,
-} from './pages.styled.tsx'
+} from "../../shared/pages.styled.tsx";
 
 export function CategoriesPage() {
-  const theme = useTheme()
-  const { query } = useWorkspace()
-  const { data, error, loading, retry } = useCategories(query)
-  const search = workspaceSearch(query)
+  const theme = useTheme();
+  const { query } = useWorkspace();
+  const { data, error, loading, retry } = useCategories(query);
+  const search = workspaceSearch(query);
 
   return (
     <Stack data-qa="page-categories">
@@ -33,9 +37,7 @@ export function CategoriesPage() {
         <h1 data-qa="heading-categories">Categories</h1>
       </PageHeading>
       {loading ? <LoadingState label="Loading categories" /> : null}
-      {error || (!loading && !data) ? (
-        <ErrorState onRetry={retry} />
-      ) : null}
+      {error || (!loading && !data) ? <ErrorState onRetry={retry} /> : null}
       {!loading && data && data.categories.length === 0 ? (
         <EmptyState message="No spending in this period." />
       ) : null}
@@ -46,13 +48,22 @@ export function CategoriesPage() {
               <PanelHeader>
                 <h2>Category mix</h2>
               </PanelHeader>
-              <CategoryChart categories={data.categories} periodQuery={search} />
+              <CategoryChart
+                categories={data.categories}
+                periodQuery={search}
+              />
             </Panel>
             <Panel>
               <PanelHeader>
                 <h2>Total spent</h2>
               </PanelHeader>
-              <p style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.03em' }}>
+              <p
+                style={{
+                  fontSize: 32,
+                  fontWeight: 700,
+                  letterSpacing: "-0.03em",
+                }}
+              >
                 {formatZar(data.totalSpent)}
               </p>
               <p style={{ color: theme.colors.muted, marginTop: 8 }}>
@@ -73,11 +84,16 @@ export function CategoriesPage() {
                 <div>
                   <strong>{row.label}</strong>
                   <span>
-                    {row.count === 1 ? '1 transaction' : `${row.count} transactions`} ·{' '}
-                    {row.percent.toFixed(0)}%
+                    {row.count === 1
+                      ? "1 transaction"
+                      : `${row.count} transactions`}{" "}
+                    · {row.percent.toFixed(0)}%
                   </span>
                   <BarTrack>
-                    <BarFill $color={theme.category[row.category]} $width={row.percent} />
+                    <BarFill
+                      $color={theme.category[row.category]}
+                      $width={row.percent}
+                    />
                   </BarTrack>
                 </div>
                 <AmountCol>{formatZar(row.amount)}</AmountCol>
@@ -87,5 +103,5 @@ export function CategoriesPage() {
         </>
       ) : null}
     </Stack>
-  )
+  );
 }
