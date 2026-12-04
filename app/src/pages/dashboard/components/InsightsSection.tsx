@@ -27,7 +27,7 @@ export function InsightsSection() {
     <Stack data-qa="section-insights">
       {overview.loading ? <LoadingState label="Loading overview" /> : null}
       {overview.error ? <ErrorState onRetry={overview.retry} /> : null}
-      {overview.data ? (
+      {overview.data && !overview.loading ? (
         <Grid>
           <KpiCard
             label="Spent"

@@ -11,12 +11,22 @@ export const Grid = styled.div<{ $cols?: number }>`
   }
 `
 
-export const Panel = styled.section`
+export const Panel = styled.section<{ $fill?: boolean }>`
   background: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radius.md};
   box-shadow: ${({ theme }) => theme.shadows.card};
   padding: 20px 22px;
   min-width: 0;
+
+  ${({ $fill, theme }) =>
+    $fill &&
+    `
+      @media (min-width: ${theme.breakpoints.tablet}) {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+    `}
 `
 
 export const PageHeading = styled.div`

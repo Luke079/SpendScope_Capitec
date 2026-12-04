@@ -2,9 +2,9 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "styled-components";
 import { AppShell } from "./shared/layout/AppShell.tsx";
 import { AppProvider } from "./context/AppContext.tsx";
-import { CategoriesPage } from "./features/categories/Categories.tsx";
-import { DashboardPage } from "./features/dashboard/Dashboard.tsx";
-import { TransactionsPage } from "./features/transactions/Transactions.tsx";
+import { CategoriesPage } from "./pages/categories/Categories.tsx";
+import { DashboardPage } from "./pages/dashboard/Dashboard.tsx";
+import { TransactionsPage } from "./pages/transactions/Transactions.tsx";
 import { GlobalStyles } from "./shared/styles/GlobalStyles.ts";
 import { theme } from "./shared/styles/theme.ts";
 

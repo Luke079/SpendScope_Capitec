@@ -5,8 +5,17 @@ import { formatZar } from '../lib/format.ts'
 import type { CategoryTotalDto } from '../types/api.ts'
 
 const ChartFrame = styled.div<{ $clickable: boolean }>`
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
   height: 260px;
+  min-height: 260px;
   cursor: ${({ $clickable }) => ($clickable ? 'pointer' : 'default')};
+
+  .recharts-responsive-container {
+    position: absolute;
+    inset: 0;
+  }
 `
 
 type Slice = CategoryTotalDto & { fill: string }
@@ -28,13 +37,13 @@ export function CategoryChart({
   return (
     <ChartFrame $clickable={Boolean(periodQuery)}>
       <ResponsiveContainer>
-        <PieChart>
+        <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
           <Pie
             data={data}
             dataKey="amount"
             nameKey="label"
-            innerRadius={62}
-            outerRadius={92}
+            innerRadius="65%"
+            outerRadius="96%"
             paddingAngle={2}
             onClick={(_, index) => {
               const row = data[index]
