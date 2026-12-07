@@ -52,9 +52,11 @@ const Wrap = styled.div`
 export function TransactionTable({
   transactions,
   periodQuery,
+  showAccount = false,
 }: {
   transactions: TransactionDto[]
   periodQuery: string
+  showAccount?: boolean
 }) {
   return (
     <Wrap>
@@ -62,6 +64,7 @@ export function TransactionTable({
         <thead>
           <tr>
             <th>Date</th>
+            {showAccount ? <th>Account</th> : null}
             <th>Merchant</th>
             <th>Category</th>
             <th>Amount</th>
@@ -71,6 +74,7 @@ export function TransactionTable({
           {transactions.map((txn) => (
             <tr key={txn.id}>
               <td>{formatDay(txn.date)}</td>
+              {showAccount ? <td>{txn.accountName}</td> : null}
               <td>
                 <Merchant>
                   {txn.merchant}

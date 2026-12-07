@@ -120,6 +120,7 @@ export const transactionsResponse = {
     {
       id: 'txn_1',
       date: '2026-11-28',
+      accountName: 'Global One',
       merchant: 'Woolworths Food',
       description: 'Weekly shop',
       category: 'groceries',
@@ -129,6 +130,7 @@ export const transactionsResponse = {
     {
       id: 'txn_2',
       date: '2026-11-26',
+      accountName: 'Live Better',
       merchant: 'Uber',
       description: 'Airport run',
       category: 'transport',
@@ -138,6 +140,7 @@ export const transactionsResponse = {
     {
       id: 'txn_3',
       date: '2026-11-24',
+      accountName: 'Global One',
       merchant: 'Nando’s',
       description: 'Dinner',
       category: 'eatingOut',
@@ -147,6 +150,7 @@ export const transactionsResponse = {
     {
       id: 'txn_4',
       date: '2026-11-22',
+      accountName: 'Global One',
       merchant: 'Acme Corp Payroll',
       description: 'Monthly salary',
       category: 'income',
@@ -156,6 +160,7 @@ export const transactionsResponse = {
     {
       id: 'txn_5',
       date: '2026-11-18',
+      accountName: 'Live Better',
       merchant: 'Netflix',
       description: 'Subscription',
       category: 'subscriptions',
@@ -165,6 +170,7 @@ export const transactionsResponse = {
     {
       id: 'txn_6',
       date: '2026-11-15',
+      accountName: 'Global One',
       merchant: 'Rent',
       description: 'November rent',
       category: 'housing',
@@ -174,6 +180,7 @@ export const transactionsResponse = {
     {
       id: 'txn_7',
       date: '2026-11-10',
+      accountName: 'Live Better',
       merchant: 'Checkers',
       description: 'Groceries',
       category: 'groceries',
@@ -183,6 +190,7 @@ export const transactionsResponse = {
     {
       id: 'txn_8',
       date: '2026-11-05',
+      accountName: 'Global One',
       merchant: 'Shell',
       description: 'Fuel',
       category: 'transport',

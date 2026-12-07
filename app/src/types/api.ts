@@ -31,6 +31,7 @@ export type SessionDto = {
 export type TransactionDto = {
   id: string
   date: string
+  accountName: string
   merchant: string
   description: string
   category: CategoryId

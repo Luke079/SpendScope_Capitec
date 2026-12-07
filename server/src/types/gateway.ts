@@ -56,11 +56,15 @@ export type GatewayDetailTransaction = {
   amountCents: number
 }
 
+export type GatewayAccountedTransaction = GatewayDetailTransaction & {
+  accountId: string
+}
+
 export type GatewayDetailMonth = {
   month: string
   spendCents: number
   incomeCents: number
-  transactions: GatewayDetailTransaction[]
+  transactions: GatewayAccountedTransaction[]
 }
 
 export type GatewayCategoryDetail = {
@@ -68,7 +72,7 @@ export type GatewayCategoryDetail = {
   months: GatewayDetailMonth[]
 }
 
-export type GatewayTransaction = GatewayDetailTransaction & {
+export type GatewayTransaction = GatewayAccountedTransaction & {
   categoryId: CategoryId
 }
 

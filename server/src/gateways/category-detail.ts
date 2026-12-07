@@ -24,7 +24,9 @@ export async function getCategoryDetail(
     }
     current.spendCents += row.spendCents
     current.incomeCents += row.incomeCents
-    current.transactions.push(...row.transactions)
+    current.transactions.push(
+      ...row.transactions.map((transaction) => ({ ...transaction, accountId: row.accountId })),
+    )
     months.set(row.month, current)
   }
 

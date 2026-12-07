@@ -63,6 +63,19 @@ describe('bff screens', () => {
     assert.equal(recent.basis, 'posted')
     assert.deepEqual(dates, [...dates].sort((a, b) => b.localeCompare(a)))
     assert.ok(new Set(recent.transactions.map((txn) => txn.category)).size > 1)
+    assert.ok(new Set(recent.transactions.map((txn) => txn.accountName)).size > 1)
+    assert.equal(recent.transactions[0]?.accountName, 'Live Better')
+  })
+
+  it('names the account on a single-account transaction list', async () => {
+    const recent = await transactionsFor({
+      accountNumber: '10504281428',
+      month: '2026-11',
+      limit: 8,
+    })
+
+    assert.ok(recent.transactions.length > 0)
+    assert.ok(recent.transactions.every((txn) => txn.accountName === 'Global One'))
   })
 
   it('rejects an unknown account before returning an empty statement', async () => {

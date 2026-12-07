@@ -2,7 +2,7 @@ import { ErrorState, LoadingState } from "../../../shared/StatusState.tsx";
 import { TransactionTable } from "../../../shared/TransactionTable.tsx";
 import { useApp } from "../../../context/AppContext.tsx";
 import { useTransactions } from "../../../hooks/useTransactions.ts";
-import { workspaceSearch } from "../../../lib/workspace-search.ts";
+import { ALL_ACCOUNTS, workspaceSearch } from "../../../lib/workspace-search.ts";
 import {
   Panel,
   PanelHeader,
@@ -10,7 +10,7 @@ import {
 } from "../../../shared/styles/pages.styled.tsx";
 
 export function TransactionsSection() {
-  const { query } = useApp();
+  const { accountNumber, query } = useApp();
   const transactions = useTransactions({ ...query, limit: 8 });
   const search = workspaceSearch(query);
   const recentTransactions = transactions.data?.transactions ?? [];
@@ -39,6 +39,7 @@ export function TransactionsSection() {
         <TransactionTable
           transactions={recentTransactions}
           periodQuery={search}
+          showAccount={accountNumber === ALL_ACCOUNTS}
         />
       ) : null}
     </Panel>
