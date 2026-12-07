@@ -15,19 +15,27 @@ function viewFromCache<T>(cacheKey: string): Omit<AsyncState<T>, 'retry'> {
 }
 
 export function useAsync<T>(
-  cacheKey: string,
+  cacheKey: string | null,
   loader: (options?: CacheRead) => Promise<T>,
 ): AsyncState<T> {
   const [trackedKey, setTrackedKey] = useState(cacheKey)
-  const [state, setState] = useState<Omit<AsyncState<T>, 'retry'>>(() => viewFromCache(cacheKey))
+  const [state, setState] = useState<Omit<AsyncState<T>, 'retry'>>(() =>
+    cacheKey === null
+      ? { data: null, error: null, loading: false }
+      : viewFromCache(cacheKey),
+  )
 
   if (trackedKey !== cacheKey) {
     setTrackedKey(cacheKey)
-    const cached = readCached<T>(cacheKey)
-    if (cached !== undefined) {
-      setState({ data: cached, error: null, loading: false })
+    if (cacheKey === null) {
+      setState({ data: null, error: null, loading: false })
     } else {
-      setState((current) => ({ ...current, loading: true, error: null }))
+      const cached = readCached<T>(cacheKey)
+      if (cached !== undefined) {
+        setState({ data: cached, error: null, loading: false })
+      } else {
+        setState((current) => ({ ...current, loading: true, error: null }))
+      }
     }
   }
 
@@ -39,6 +47,10 @@ export function useAsync<T>(
 
   const run = useCallback((options?: CacheRead) => {
     const key = keyRef.current
+    if (key === null) {
+      setState({ data: null, error: null, loading: false })
+      return
+    }
     const requestId = requestIdRef.current + 1
     requestIdRef.current = requestId
 
@@ -66,6 +78,7 @@ export function useAsync<T>(
   }, [])
 
   useEffect(() => {
+    if (cacheKey === null) return
     run()
   }, [cacheKey, run])
 

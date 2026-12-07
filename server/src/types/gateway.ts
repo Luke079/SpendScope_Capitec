@@ -1,13 +1,16 @@
-export type MerchantCategoryCode =
-  | '5411'
-  | '5541'
-  | '4121'
-  | '5812'
-  | '4899'
-  | '6513'
-  | '5912'
-  | '6010'
-  | '5999'
+export const CATEGORY_IDS = [
+  'groceries',
+  'transport',
+  'eatingOut',
+  'subscriptions',
+  'housing',
+  'health',
+  'shopping',
+  'income',
+  'other',
+] as const
+
+export type CategoryId = (typeof CATEGORY_IDS)[number]
 
 export type GatewayOwner = {
   id: string
@@ -17,6 +20,7 @@ export type GatewayOwner = {
 
 export type GatewayAccountSummary = {
   customerId: string
+  accountId: string
   accountNumber: string
   accountName: string
   product: string
@@ -28,14 +32,48 @@ export type GatewayAccountDetail = {
   status: 'active' | 'closed'
 }
 
-export type GatewayTransaction = {
+export type GatewayCategoryBucket = {
+  categoryId: CategoryId
+  spendCents: number
+  incomeCents: number
+  transactionCount: number
+}
+
+export type GatewayMonthSummary = {
+  month: string
+  spendCents: number
+  incomeCents: number
+  categories: GatewayCategoryBucket[]
+}
+
+export type GatewayHistoryMonth = GatewayMonthSummary
+
+export type GatewayDetailTransaction = {
   id: string
-  customerId: string
-  accountId: string
   postedAt: string
   merchant: string
   description: string
-  merchantCategoryCode: MerchantCategoryCode
   amountCents: number
-  currency: 'ZAR'
+}
+
+export type GatewayDetailMonth = {
+  month: string
+  spendCents: number
+  incomeCents: number
+  transactions: GatewayDetailTransaction[]
+}
+
+export type GatewayCategoryDetail = {
+  categoryId: CategoryId
+  months: GatewayDetailMonth[]
+}
+
+export type GatewayTransaction = GatewayDetailTransaction & {
+  categoryId: CategoryId
+}
+
+export type GatewayCatalogueEntry = {
+  id: CategoryId
+  label: string
+  keywords: string[]
 }

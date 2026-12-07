@@ -33,7 +33,7 @@ export function TransactionsSection() {
       {!transactions.loading &&
       !transactions.error &&
       recentTransactions.length === 0 ? (
-        <p>No transactions in this period.</p>
+        <p>No transactions in this month.</p>
       ) : null}
       {recentTransactions.length > 0 ? (
         <TransactionTable

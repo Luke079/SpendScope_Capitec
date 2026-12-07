@@ -39,7 +39,7 @@ export function CategoriesPage() {
       {loading ? <LoadingState label="Loading categories" /> : null}
       {error || (!loading && !data) ? <ErrorState onRetry={retry} /> : null}
       {!loading && data && data.categories.length === 0 ? (
-        <EmptyState message="No spending in this period." />
+        <EmptyState message="No spending in this month." />
       ) : null}
       {!loading && data && data.categories.length > 0 ? (
         <>
@@ -55,7 +55,7 @@ export function CategoriesPage() {
             </Panel>
             <Panel>
               <PanelHeader>
-                <h2>Total spent</h2>
+                <h2>{data.basis === "statement" ? "Statement total" : "Posted total"}</h2>
               </PanelHeader>
               <p
                 style={{
@@ -67,7 +67,8 @@ export function CategoriesPage() {
                 {formatZar(data.totalSpent)}
               </p>
               <p style={{ color: theme.colors.muted, marginTop: 8 }}>
-                {data.categories.length} categories this period
+                {data.categories.length} categories on the monthly statement. Posted
+                category totals can differ.
               </p>
             </Panel>
           </Grid>
@@ -88,6 +89,12 @@ export function CategoriesPage() {
                       ? "1 transaction"
                       : `${row.count} transactions`}{" "}
                     · {row.percent.toFixed(0)}%
+                    {row.averageSpent !== null
+                      ? ` · usual ${formatZar(row.averageSpent)}`
+                      : ""}
+                    {row.keywords.length > 0
+                      ? ` · ${row.keywords.join(", ")}`
+                      : ""}
                   </span>
                   <BarTrack>
                     <BarFill

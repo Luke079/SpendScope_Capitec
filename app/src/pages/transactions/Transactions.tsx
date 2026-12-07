@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTheme } from "styled-components";
 import {
   ErrorState,
   EmptyState,
@@ -8,6 +9,7 @@ import {
 import { TransactionTable } from "../../shared/TransactionTable.tsx";
 import { useApp } from "../../context/AppContext.tsx";
 import { useTransactions } from "../../hooks/useTransactions.ts";
+import { formatMonthYear, formatZar } from "../../lib/format.ts";
 import { workspaceSearch } from "../../lib/workspace-search.ts";
 import type { CategoryId } from "../../types/api.ts";
 import {
@@ -21,6 +23,8 @@ import {
   Control,
   Field,
   Filters,
+  MonthLine,
+  MonthList,
   SelectControl,
 } from "./Transactions.styled.tsx";
 
@@ -44,6 +48,7 @@ function isCategoryId(value: string): value is CategoryId {
 }
 
 export function TransactionsPage() {
+  const theme = useTheme();
   const { query } = useApp();
   const [params, setParams] = useSearchParams();
   const categoryParam = params.get("category") ?? "";
@@ -64,8 +69,7 @@ export function TransactionsPage() {
         if (value) next.set(key, value);
         else next.delete(key);
         next.set("account", query.accountNumber);
-        next.set("from", query.from);
-        next.set("to", query.to);
+        next.set("month", query.month);
         return next;
       },
       { replace: true },
@@ -120,6 +124,34 @@ export function TransactionsPage() {
       {error ? <ErrorState onRetry={retry} /> : null}
       {!loading && !error && data?.transactions.length === 0 ? (
         <EmptyState message="No transactions match these filters." />
+      ) : null}
+      {!loading && data?.kind === "category" ? (
+        <Panel>
+          <PanelHeader>
+            <h2>{data.label}</h2>
+          </PanelHeader>
+          <p
+            style={{
+              fontSize: 32,
+              fontWeight: 700,
+              letterSpacing: "-0.03em",
+            }}
+          >
+            {data.averageSpent == null ? "—" : formatZar(data.averageSpent)}
+          </p>
+          <p style={{ color: theme.colors.muted, marginTop: 8, marginBottom: 12 }}>
+            Posted in this category · usual month
+            {data.keywords.length > 0 ? ` · ${data.keywords.join(", ")}` : ""}
+          </p>
+          <MonthList>
+            {data.months.map((month) => (
+              <MonthLine key={month.month}>
+                <span>{formatMonthYear(month.from)}</span>
+                <strong>{formatZar(month.totalSpent)}</strong>
+              </MonthLine>
+            ))}
+          </MonthList>
+        </Panel>
       ) : null}
       {!loading && data && data.transactions.length > 0 ? (
         <Panel>

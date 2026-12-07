@@ -43,7 +43,7 @@ export function CategoriesSection() {
               <LoadingState label="Loading categories" />
             ) : null}
             {!categories.loading && topCategories.length === 0 ? (
-              <p>No spending in this period.</p>
+              <p>No spending in this month.</p>
             ) : null}
             {topCategories.length > 0 ? (
               <CategoryChart categories={topCategories} periodQuery={search} />
@@ -63,7 +63,12 @@ export function CategoriesSection() {
               >
                 <div>
                   <strong>{row.label}</strong>
-                  <span>{row.percent.toFixed(0)}% of spend</span>
+                  <span>
+                    {row.percent.toFixed(0)}% of spend
+                    {row.averageSpent !== null
+                      ? ` · usual ${formatZar(row.averageSpent)}`
+                      : ""}
+                  </span>
                   <BarTrack>
                     <BarFill
                       $color={theme.category[row.category]}

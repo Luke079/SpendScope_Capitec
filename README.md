@@ -1,17 +1,20 @@
 # SpendScope
 
-Spending insights web app for interview demonstration. The React UI talks only to a Node BFF. The BFF loads mock fixtures, filters them by account and date range, and returns UI DTOs.
+Spending insights web app for interview demonstration. The React UI talks only to a Node BFF. The BFF composes mocked core systems and returns screen DTOs. The fixtures are the stand-in for those cores: each gateway function is the port an HTTP client would implement.
 
 ```
-app (Vite + React)  →  /api  →  server (Express BFF)  →  mock fixtures
+app (Vite + React)  →  /api  →  server (Express BFF)  →  gateway ports  →  mock cores
 ```
 
 ## Data flow
 
-1. **Session first.** `GET /api/session` loads in `AppProvider`. Owner, accounts, and inception dates come from the mock fixtures.
-2. **Context.** Owner, accounts, selected account (`all` or a number), and a period clamped to that account’s inception live in workspace context and the URL (`account`, `from`, `to`).
-3. **Subsequent widgets.** Overview KPIs, categories, and transactions each call their own BFF with `accountNumber` + `from` + `to`. A failed request in one widget does not blank the others.
-4. **Mock data.** Handlers filter the fixture transactions by the selected account and period, then map and aggregate them. Each handler wraps that in try/catch.
+1. **Session first.** `GET /api/session` loads in `AppProvider`. It joins the customer, account, and account-detail cores. Account ids stay on the server.
+2. **Workspace.** The selected account (`all` or a number) and a calendar month live in the URL (`account`, `month`). The month is clamped to the three months on or after that account’s inception, and an invalid month snaps to the current one.
+3. **Widgets.** Overview, categories, and transactions each call their own route with `accountNumber` and `month`. A failed widget does not blank the others.
+4. **Two spend figures.** Overview and categories read the monthly statement core (`basis: "statement"`). Transactions read the posted-transaction core (`basis: "posted"`), either as one list or as a category series. Those totals are allowed to differ, and the UI names which core a figure came from.
+5. **Edge.** A month that is not `YYYY-MM` is `400`. An account number that is not on the customer is `404`. A valid month with no rows is an empty statement, not an error.
+
+Auth is intentionally out of scope. The BFF serves one mocked customer with two accounts (Global One from January 2026, Live Better from October 2026). A real deployment would take the customer from the session instead of the customer fixture.
 
 ## Run
 
@@ -29,9 +32,8 @@ docker compose up app server
 | Package | Role |
 | --- | --- |
 | `app/` | React UI. Pages, hooks, and a typed client for BFF DTOs only. |
-| `server/` | Express BFF. Routes → handlers → mock fixtures. Aggregation lives here. |
-
-Auth is intentionally out of scope: the BFF serves one mocked customer with two accounts (Global One from January 2026, Live Better from October 2026).
+| `server/` | Express BFF. Routes → handlers → gateway ports. Aggregation and mapping live here. |
+| `acceptance/` | Dashboard screenshot. It stubs the four BFF calls so the visual check does not depend on fixture totals. |
 
 ## Scripts
 
@@ -39,25 +41,25 @@ Auth is intentionally out of scope: the BFF serves one mocked customer with two 
 | --- | --- |
 | `npm run dev` | `docker compose up app server` |
 | `npm run build` | Production build of both |
-| `npm test` | BFF unit tests (period, aggregation) plus period clamping |
+| `npm test` | BFF composition, HTTP contract, period, and client cache tests |
 | `docker compose run acceptance` | Dashboard visual snapshot (Jest + Puppeteer in Docker) |
 | `npm run lint` | Frontend ESLint |
 
 ## Tests
 
-Unit tests do not start the app:
+Unit tests do not start the Vite app. The HTTP test boots the Express app on an ephemeral port:
 
 ```bash
 npm test
 ```
 
-Visual acceptance tests run in Docker. They start `app` (and `server`) if needed, intercept the four dashboard BFF calls with fixtures in `acceptance_tests/fixtures/bff-responses.ts`, and compare a full-page screenshot:
+Visual acceptance tests run in Docker. They intercept `/api/session`, `/api/overview`, `/api/categories`, and `/api/transactions` with `acceptance/fixtures/bff-responses.ts`, then compare a full-page screenshot:
 
 ```bash
 docker compose run acceptance
 ```
 
-The baseline is `acceptance_tests/__image_snapshots__/dashboard-loaded.png`. Update it after an intentional UI change:
+The baseline is `acceptance/__image_snapshots__/dashboard-loaded.png`. Update it after an intentional UI change:
 
 ```bash
 docker compose run acceptance npm test -- -u

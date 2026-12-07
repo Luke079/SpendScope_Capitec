@@ -1,4 +1,4 @@
-const period = { from: '2026-11-01', to: '2026-11-30' }
+const month = '2026-11'
 
 export const sessionResponse = {
   owner: {
@@ -22,17 +22,34 @@ export const sessionResponse = {
 }
 
 export const overviewResponse = {
-  period,
-  previousPeriod: { from: '2026-10-01', to: '2026-10-31' },
+  month,
+  basis: 'statement',
   totalSpent: 12500,
   totalInflow: 28000,
-  previousTotalSpent: 14000,
-  spentChangePct: -10.7,
-}
-
-export const categoriesResponse = {
-  period,
-  totalSpent: 12500,
+  averageSpent: 11800,
+  months: [
+    {
+      month: '2026-09',
+      from: '2026-09-01',
+      to: '2026-09-30',
+      totalSpent: 11000,
+      totalInflow: 28000,
+    },
+    {
+      month: '2026-10',
+      from: '2026-10-01',
+      to: '2026-10-31',
+      totalSpent: 12600,
+      totalInflow: 28000,
+    },
+    {
+      month: '2026-11',
+      from: '2026-11-01',
+      to: '2026-11-30',
+      totalSpent: 12500,
+      totalInflow: 28000,
+    },
+  ],
   categories: [
     { category: 'housing', label: 'Housing', amount: 6500, count: 1, percent: 52 },
     { category: 'groceries', label: 'Groceries', amount: 2500, count: 8, percent: 20 },
@@ -42,8 +59,63 @@ export const categoriesResponse = {
   ],
 }
 
+export const categoriesResponse = {
+  month,
+  basis: 'statement',
+  totalSpent: 12500,
+  categories: [
+    {
+      category: 'housing',
+      label: 'Housing',
+      amount: 6500,
+      count: 1,
+      percent: 52,
+      averageSpent: 6400,
+      keywords: ['rent', 'levy', 'bond'],
+    },
+    {
+      category: 'groceries',
+      label: 'Groceries',
+      amount: 2500,
+      count: 8,
+      percent: 20,
+      averageSpent: 2300,
+      keywords: ['grocery', 'groceries', 'food'],
+    },
+    {
+      category: 'transport',
+      label: 'Transport',
+      amount: 1800,
+      count: 6,
+      percent: 14.4,
+      averageSpent: 1600,
+      keywords: ['fuel', 'petrol', 'trip', 'taxi'],
+    },
+    {
+      category: 'eatingOut',
+      label: 'Eating out',
+      amount: 1000,
+      count: 4,
+      percent: 8,
+      averageSpent: 900,
+      keywords: ['lunch', 'dinner', 'restaurant', 'coffee'],
+    },
+    {
+      category: 'subscriptions',
+      label: 'Subscriptions',
+      amount: 700,
+      count: 3,
+      percent: 5.6,
+      averageSpent: 650,
+      keywords: ['subscription', 'streaming'],
+    },
+  ],
+}
+
 export const transactionsResponse = {
-  period,
+  kind: 'list',
+  month,
+  basis: 'posted',
   transactions: [
     {
       id: 'txn_1',

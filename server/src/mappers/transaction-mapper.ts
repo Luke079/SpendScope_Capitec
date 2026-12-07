@@ -1,20 +1,26 @@
-import type { TransactionDto } from '../types/dto.js'
-import type { GatewayTransaction } from '../types/gateway.js'
-import { categoryFromMcc, labelForCategory } from './category-mapper.js'
+import type { CategoryId, TransactionDto } from '../types/dto.js'
+import { centsToRand } from './money.js'
 
-export function centsToRand(amountCents: number): number {
-  return amountCents / 100
+type PostedTransaction = {
+  id: string
+  postedAt: string
+  merchant: string
+  description: string
+  amountCents: number
 }
 
-export function toTransactionDto(transaction: GatewayTransaction): TransactionDto {
-  const category = categoryFromMcc(transaction.merchantCategoryCode)
+export function toTransactionDto(
+  transaction: PostedTransaction,
+  category: CategoryId,
+  categoryLabel: string,
+): TransactionDto {
   return {
     id: transaction.id,
     date: transaction.postedAt.slice(0, 10),
     merchant: transaction.merchant,
     description: transaction.description,
     category,
-    categoryLabel: labelForCategory(category),
+    categoryLabel,
     amount: centsToRand(transaction.amountCents),
   }
 }

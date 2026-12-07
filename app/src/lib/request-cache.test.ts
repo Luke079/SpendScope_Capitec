@@ -79,18 +79,18 @@ describe('bff request cache', () => {
 
 describe('bff paths', () => {
   it('keys overview, categories, and transactions by the query the server reads', () => {
-    const period = { accountNumber: 'all', from: '2026-11-01', to: '2026-11-30' }
+    const period = { accountNumber: 'all', month: '2026-11' }
     assert.equal(
       overviewPath(period),
-      '/api/overview?accountNumber=all&from=2026-11-01&to=2026-11-30',
+      '/api/overview?accountNumber=all&month=2026-11',
     )
     assert.equal(
       categoriesPath({ ...period, limit: 5 }),
-      '/api/categories?accountNumber=all&from=2026-11-01&limit=5&to=2026-11-30',
+      '/api/categories?accountNumber=all&limit=5&month=2026-11',
     )
     assert.equal(
       transactionsPath({ ...period, category: 'groceries', q: 'shop', limit: 8 }),
-      '/api/transactions?accountNumber=all&category=groceries&from=2026-11-01&limit=8&q=shop&to=2026-11-30',
+      '/api/transactions?accountNumber=all&category=groceries&limit=8&month=2026-11&q=shop',
     )
   })
 })

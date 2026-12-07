@@ -7,7 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc && mkdir -p dist/fixtures && cp src/fixtures/*.json dist/fixtures/",
     "start": "node dist/server.js",
-    "test": "tsx --test src/mappers/aggregate.test.ts src/lib/period.test.ts src/lib/response-cache.test.ts ../app/src/lib/period.test.ts ../app/src/lib/request-cache.test.ts"
+    "test": "tsx --test src/handlers/screens.test.ts src/handlers/http.test.ts src/lib/period.test.ts src/lib/response-cache.test.ts ../app/src/lib/period.test.ts ../app/src/lib/request-cache.test.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",

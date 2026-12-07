@@ -1,4 +1,5 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express'
+import { UpstreamError } from './upstream-error.js'
 
 export class HttpError extends Error {
   readonly status: number
@@ -7,6 +8,12 @@ export class HttpError extends Error {
     super(message)
     this.status = status
   }
+}
+
+export function asHttpError(error: unknown, fallback: string): HttpError {
+  if (error instanceof HttpError) return error
+  if (error instanceof UpstreamError) return new HttpError(error.status, error.message)
+  return new HttpError(500, fallback)
 }
 
 export function asyncHandler(

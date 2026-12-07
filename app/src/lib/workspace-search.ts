@@ -8,8 +8,7 @@ export function workspaceSearch(
 ): string {
   const search = new URLSearchParams()
   search.set('account', query.accountNumber)
-  search.set('from', query.from)
-  search.set('to', query.to)
+  search.set('month', query.month)
   if (extra) {
     for (const [key, value] of Object.entries(extra)) {
       if (value) search.set(key, value)

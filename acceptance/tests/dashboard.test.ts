@@ -5,7 +5,7 @@ import { bffMocks } from '../fixtures/bff-responses'
 const SNAPSHOTS_DIR = path.join(__dirname, '../__image_snapshots__')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173'
-const DASHBOARD_PATH = '/?account=all&from=2026-11-01&to=2026-11-30'
+const DASHBOARD_PATH = '/?account=all&month=2026-11'
 const BFF_PATHS = ['/api/session', '/api/overview', '/api/categories', '/api/transactions'] as const
 const LOADING_LABELS = [
   'Loading accounts',
@@ -72,7 +72,7 @@ describe('dashboard', () => {
     await browser?.close()
   })
 
-  it('loads after all four BFF requests succeed', async () => {
+  it('loads after the dashboard BFF requests succeed', async () => {
     const fulfilled = new Set<string>()
 
     await page.setRequestInterception(true)

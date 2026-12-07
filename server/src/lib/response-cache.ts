@@ -11,8 +11,7 @@ const generation = new Map<string, number>()
 
 export type ResponseCacheQuery = {
   accountNumber: string
-  from: string
-  to: string
+  month: string
   category?: string
   q?: string
   limit?: number
@@ -22,8 +21,7 @@ export function responseCacheKey(route: string, query: ResponseCacheQuery): stri
   return [
     route,
     query.accountNumber,
-    query.from,
-    query.to,
+    query.month,
     query.category ?? '',
     query.q ?? '',
     query.limit ?? '',

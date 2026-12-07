@@ -6,7 +6,7 @@ import { InsightsSection } from "./components/InsightsSection.tsx";
 import { TransactionsSection } from "./components/TransactionsSection.tsx";
 
 export function DashboardPage() {
-  const { owner, from } = useApp();
+  const { owner, month } = useApp();
 
   return (
     <Stack data-qa="page-dashboard">
@@ -14,7 +14,7 @@ export function DashboardPage() {
         <h1 data-qa="heading-dashboard">
           {owner ? `Hello, ${owner.firstName}` : "SpendScope"}
         </h1>
-        <p>Spending insights for {formatMonthYear(from)}</p>
+        <p>Spending insights for {formatMonthYear(`${month}-01`)}</p>
       </PageHeading>
       <InsightsSection />
       <CategoriesSection />
