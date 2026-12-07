@@ -1,0 +1,192 @@
+[
+  {
+    "accountId": "acc_global_one",
+    "month": "2026-09",
+    "categories": [
+      {
+        "categoryId": "eatingOut",
+        "spendCents": 85400,
+        "incomeCents": 0,
+        "transactionCount": 5
+      },
+      {
+        "categoryId": "groceries",
+        "spendCents": 236000,
+        "incomeCents": 0,
+        "transactionCount": 5
+      },
+      {
+        "categoryId": "health",
+        "spendCents": 23100,
+        "incomeCents": 0,
+        "transactionCount": 2
+      },
+      {
+        "categoryId": "housing",
+        "spendCents": 850000,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "shopping",
+        "spendCents": 89900,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "subscriptions",
+        "spendCents": 99800,
+        "incomeCents": 0,
+        "transactionCount": 2
+      },
+      {
+        "categoryId": "transport",
+        "spendCents": 250100,
+        "incomeCents": 0,
+        "transactionCount": 6
+      }
+    ],
+    "spendCents": 1634300,
+    "incomeCents": 2850000
+  },
+  {
+    "accountId": "acc_global_one",
+    "month": "2026-10",
+    "categories": [
+      {
+        "categoryId": "eatingOut",
+        "spendCents": 46600,
+        "incomeCents": 0,
+        "transactionCount": 3
+      },
+      {
+        "categoryId": "groceries",
+        "spendCents": 312700,
+        "incomeCents": 0,
+        "transactionCount": 6
+      },
+      {
+        "categoryId": "health",
+        "spendCents": 12500,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "housing",
+        "spendCents": 850000,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "subscriptions",
+        "spendCents": 99800,
+        "incomeCents": 0,
+        "transactionCount": 2
+      },
+      {
+        "categoryId": "transport",
+        "spendCents": 322900,
+        "incomeCents": 0,
+        "transactionCount": 7
+      }
+    ],
+    "spendCents": 1644500,
+    "incomeCents": 2850000
+  },
+  {
+    "accountId": "acc_global_one",
+    "month": "2026-11",
+    "categories": [
+      {
+        "categoryId": "eatingOut",
+        "spendCents": 91600,
+        "incomeCents": 0,
+        "transactionCount": 5
+      },
+      {
+        "categoryId": "groceries",
+        "spendCents": 200100,
+        "incomeCents": 0,
+        "transactionCount": 5
+      },
+      {
+        "categoryId": "health",
+        "spendCents": 12500,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "housing",
+        "spendCents": 850000,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "subscriptions",
+        "spendCents": 99800,
+        "incomeCents": 0,
+        "transactionCount": 2
+      },
+      {
+        "categoryId": "transport",
+        "spendCents": 217500,
+        "incomeCents": 0,
+        "transactionCount": 6
+      }
+    ],
+    "spendCents": 1471500,
+    "incomeCents": 2850000
+  },
+  {
+    "accountId": "acc_live_better",
+    "month": "2026-10",
+    "categories": [
+      {
+        "categoryId": "eatingOut",
+        "spendCents": 15500,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "health",
+        "spendCents": 26700,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "shopping",
+        "spendCents": 129900,
+        "incomeCents": 0,
+        "transactionCount": 1
+      }
+    ],
+    "spendCents": 172100,
+    "incomeCents": 501800
+  },
+  {
+    "accountId": "acc_live_better",
+    "month": "2026-11",
+    "categories": [
+      {
+        "categoryId": "groceries",
+        "spendCents": 8600,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "health",
+        "spendCents": 9500,
+        "incomeCents": 0,
+        "transactionCount": 1
+      },
+      {
+        "categoryId": "shopping",
+        "spendCents": 74900,
+        "incomeCents": 0,
+        "transactionCount": 1
+      }
+    ],
+    "spendCents": 93000,
+    "incomeCents": 152100
+  }
+]

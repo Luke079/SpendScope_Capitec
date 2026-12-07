@@ -41,7 +41,7 @@ export type TransactionDto = {
   amount: number
 }
 
-export type CategoryTotalDto = {
+export type SpendCategoryDto = {
   category: CategoryId
   label: string
   amount: number
@@ -49,18 +49,36 @@ export type CategoryTotalDto = {
   percent: number
 }
 
-export type OverviewDto = {
-  period: PeriodDto
-  previousPeriod: PeriodDto
+export type CategoryTotalDto = SpendCategoryDto & {
+  averageSpent: number | null
+  keywords: string[]
+}
+
+export type MonthTotalDto = {
+  month: string
+  from: string
+  to: string
   totalSpent: number
   totalInflow: number
-  previousTotalSpent: number
-  spentChangePct: number | null
+}
+
+export type OverviewDto = {
+  period: PeriodDto
+  totalSpent: number
+  totalInflow: number
+  averageSpent: number | null
+  months: MonthTotalDto[]
+  categories: SpendCategoryDto[]
 }
 
 export type TransactionsResponseDto = {
   period: PeriodDto
   transactions: TransactionDto[]
+  category?: CategoryId
+  label?: string
+  keywords?: string[]
+  averageSpent?: number | null
+  months?: MonthTotalDto[]
 }
 
 export type CategoriesResponseDto = {

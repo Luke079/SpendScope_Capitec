@@ -88,6 +88,12 @@ export function CategoriesPage() {
                       ? "1 transaction"
                       : `${row.count} transactions`}{" "}
                     · {row.percent.toFixed(0)}%
+                    {row.averageSpent !== null
+                      ? ` · usual ${formatZar(row.averageSpent)}`
+                      : ""}
+                    {row.keywords.length > 0
+                      ? ` · ${row.keywords.join(", ")}`
+                      : ""}
                   </span>
                   <BarTrack>
                     <BarFill

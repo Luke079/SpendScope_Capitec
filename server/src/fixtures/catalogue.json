@@ -1,0 +1,47 @@
+[
+  {
+    "id": "groceries",
+    "label": "Groceries",
+    "keywords": ["grocery", "groceries", "food"]
+  },
+  {
+    "id": "transport",
+    "label": "Transport",
+    "keywords": ["fuel", "petrol", "trip", "taxi"]
+  },
+  {
+    "id": "eatingOut",
+    "label": "Eating out",
+    "keywords": ["lunch", "dinner", "restaurant", "coffee"]
+  },
+  {
+    "id": "subscriptions",
+    "label": "Subscriptions",
+    "keywords": ["subscription", "streaming"]
+  },
+  {
+    "id": "housing",
+    "label": "Housing",
+    "keywords": ["rent", "levy", "bond"]
+  },
+  {
+    "id": "health",
+    "label": "Health",
+    "keywords": ["pharmacy", "chemist", "doctor"]
+  },
+  {
+    "id": "shopping",
+    "label": "Shopping",
+    "keywords": ["clothes", "retail"]
+  },
+  {
+    "id": "income",
+    "label": "Income",
+    "keywords": ["salary", "payroll", "interest"]
+  },
+  {
+    "id": "other",
+    "label": "Other",
+    "keywords": ["other"]
+  }
+]

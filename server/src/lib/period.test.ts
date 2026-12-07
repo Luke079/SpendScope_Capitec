@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { isIsoDate, monthContaining, previousPeriod } from './period.js'
+import { isIsoDate, monthContaining, monthsEnding, previousPeriod } from './period.js'
 
 describe('period', () => {
   it('rejects invalid calendar dates', () => {
@@ -20,6 +20,17 @@ describe('period', () => {
       from: '2026-10-31',
       to: '2026-11-09',
     })
+  })
+
+  it('lists the months ending at the requested month', () => {
+    assert.deepEqual(monthsEnding('2026-11', 6), [
+      '2026-06',
+      '2026-07',
+      '2026-08',
+      '2026-09',
+      '2026-10',
+      '2026-11',
+    ])
   })
 
   it('returns the UTC month that contains a date', () => {

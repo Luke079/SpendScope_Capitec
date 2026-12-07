@@ -26,6 +26,28 @@ export const Control = styled.input`
   color: ${({ theme }) => theme.colors.ink};
 `
 
+export const MonthList = styled.div`
+  display: flex;
+  flex-direction: column;
+`
+
+export const MonthLine = styled.div`
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid ${({ theme }) => theme.colors.line};
+  font-size: 14px;
+
+  &:first-of-type {
+    border-top: 0;
+  }
+
+  span {
+    color: ${({ theme }) => theme.colors.muted};
+  }
+`
+
 export const SelectControl = styled.select`
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radius.sm};

@@ -63,7 +63,12 @@ export function CategoriesSection() {
               >
                 <div>
                   <strong>{row.label}</strong>
-                  <span>{row.percent.toFixed(0)}% of spend</span>
+                  <span>
+                    {row.percent.toFixed(0)}% of spend
+                    {row.averageSpent !== null
+                      ? ` · usual ${formatZar(row.averageSpent)}`
+                      : ""}
+                  </span>
                   <BarTrack>
                     <BarFill
                       $color={theme.category[row.category]}

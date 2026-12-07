@@ -8,20 +8,16 @@ import { Grid, Stack } from "../../../shared/styles/pages.styled.tsx";
 export function InsightsSection() {
   const { query } = useApp();
   const overview = useOverview(query);
-
-  const change = overview.data?.spentChangePct ?? null;
+  const spent = overview.data?.totalSpent ?? 0;
+  const average = overview.data?.averageSpent ?? null;
+  const change =
+    average === null || average === 0 ? null : ((spent - average) / average) * 100;
   const tone =
-    change === null
-      ? "neutral"
-      : change > 0
-        ? "up"
-        : change < 0
-          ? "down"
-          : "neutral";
+    change === null ? "neutral" : change > 0 ? "up" : change < 0 ? "down" : "neutral";
   const hint =
-    !overview.data || change === null
-      ? "No spend in the previous period"
-      : `${formatPct(change)} vs ${formatZar(overview.data.previousTotalSpent)} last period`;
+    average === null
+      ? "No earlier months to average"
+      : `${formatPct(change ?? 0)} vs ${formatZar(average)} usual month`;
 
   return (
     <Stack data-qa="section-insights">
@@ -41,9 +37,9 @@ export function InsightsSection() {
             hint="Salary and credits"
           />
           <KpiCard
-            label="Previous period"
-            value={formatZar(overview.data.previousTotalSpent)}
-            hint="Same calendar month before this one"
+            label="Usual month"
+            value={average === null ? "—" : formatZar(average)}
+            hint="Average of the earlier months"
           />
         </Grid>
       ) : null}

@@ -49,6 +49,16 @@ export function isInPeriod(isoDateTime: string, from: string, to: string): boole
   return day >= from && day <= to
 }
 
+export function monthsEnding(month: string, count: number): string[] {
+  const [year, monthIndex] = month.split('-').map(Number)
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(Date.UTC(year, monthIndex - 1 - (count - 1 - index), 1))
+    const nextYear = date.getUTCFullYear()
+    const nextMonth = String(date.getUTCMonth() + 1).padStart(2, '0')
+    return `${nextYear}-${nextMonth}`
+  })
+}
+
 export function monthContaining(isoDate: string): { from: string; to: string } {
   const date = parseIsoDate(isoDate.slice(0, 10))
   const from = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1))

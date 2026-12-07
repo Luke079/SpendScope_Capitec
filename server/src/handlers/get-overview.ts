@@ -1,14 +1,11 @@
 import type { Request, Response } from 'express'
+import { getMonthHistory } from '../gateways/month-history.js'
+import { getMonthSummary } from '../gateways/month-summary.js'
 import { HttpError } from '../lib/async-handler.js'
-import { loadTransactions, readQuery } from '../lib/mock-data.js'
-import { previousPeriod } from '../lib/period.js'
+import { readQuery, type ScreenQuery } from '../lib/query.js'
 import { cachedResponse, refreshRequested, responseCacheKey } from '../lib/response-cache.js'
-import {
-  roundCurrency,
-  spentChangePct,
-  totalInflow,
-  totalSpent,
-} from '../mappers/aggregate.js'
+import { averageCurrency, centsToRand } from '../mappers/money.js'
+import { toMonthTotal, toSpendCategories } from '../mappers/spend-categories.js'
 import type { OverviewDto } from '../types/dto.js'
 
 export async function getOverview(req: Request, res: Response): Promise<void> {
@@ -24,20 +21,21 @@ export async function getOverview(req: Request, res: Response): Promise<void> {
   }
 }
 
-function overviewFor(query: ReturnType<typeof readQuery>): OverviewDto {
+export function overviewFor(query: ScreenQuery): OverviewDto {
   const { accountNumber, from, to } = query
-  const previous = previousPeriod(from, to)
-  const currentTxns = loadTransactions(accountNumber, from, to)
-  const previousTxns = loadTransactions(accountNumber, previous.from, previous.to)
-  const spent = roundCurrency(totalSpent(currentTxns))
-  const previousSpent = roundCurrency(totalSpent(previousTxns))
+  const month = from.slice(0, 7)
+  const summary = getMonthSummary(accountNumber, month)
+  const history = getMonthHistory(accountNumber, month)
+  const months = history.map((item) => toMonthTotal(item.month, item.spendCents, item.incomeCents))
 
   return {
     period: { from, to },
-    previousPeriod: previous,
-    totalSpent: spent,
-    totalInflow: roundCurrency(totalInflow(currentTxns)),
-    previousTotalSpent: previousSpent,
-    spentChangePct: spentChangePct(spent, previousSpent),
+    totalSpent: centsToRand(summary.spendCents),
+    totalInflow: centsToRand(summary.incomeCents),
+    averageSpent: averageCurrency(
+      months.filter((item) => item.month !== month).map((item) => item.totalSpent),
+    ),
+    months,
+    categories: toSpendCategories(summary),
   }
 }

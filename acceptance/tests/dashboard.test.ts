@@ -72,7 +72,7 @@ describe('dashboard', () => {
     await browser?.close()
   })
 
-  it('loads after all four BFF requests succeed', async () => {
+  it('loads after the dashboard BFF requests succeed', async () => {
     const fulfilled = new Set<string>()
 
     await page.setRequestInterception(true)
