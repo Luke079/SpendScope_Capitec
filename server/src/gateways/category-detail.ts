@@ -1,49 +1,17 @@
-import { loadJson } from '../lib/load-json.js'
-import type { CategoryId } from '../types/dto.js'
-import { accountIdsFor } from './account-ids.js'
+import { monthsEnding } from '../lib/period.js'
+import type { CategoryId, GatewayCategoryDetail, GatewayDetailMonth } from '../types/gateway.js'
+import { fixtureStore, requireAccountIds, requireCalendarMonth } from './fixture-store.js'
 
-export type GatewayDetailTransaction = {
-  id: string
-  postedAt: string
-  merchant: string
-  description: string
-  amountCents: number
-}
-
-export type GatewayDetailMonth = {
-  month: string
-  spendCents: number
-  incomeCents: number
-  transactions: GatewayDetailTransaction[]
-}
-
-export type GatewayCategoryDetail = {
-  categoryId: CategoryId
-  months: GatewayDetailMonth[]
-}
-
-type StoredDetailMonth = GatewayDetailMonth & {
-  accountId: string
-  categoryId: CategoryId
-}
-
-const rows = loadJson<StoredDetailMonth[]>(import.meta.url, '../fixtures/category-details.json')
-
-export function getCategoryDetail(
+export async function getCategoryDetail(
   accountNumber: string,
   categoryId: CategoryId,
-  from: string,
-  to: string,
-): GatewayCategoryDetail {
-  const accountIds = accountIdsFor(accountNumber)
-  const fromMonth = from.slice(0, 7)
-  const toMonth = to.slice(0, 7)
-  const matches = rows.filter(
-    (row) =>
-      row.categoryId === categoryId &&
-      accountIds.includes(row.accountId) &&
-      row.month >= fromMonth &&
-      row.month <= toMonth,
+  month: string,
+): Promise<GatewayCategoryDetail> {
+  requireCalendarMonth(month)
+  const accountIds = requireAccountIds(accountNumber)
+  const window = new Set(monthsEnding(month, 6))
+  const matches = fixtureStore.categoryDetails.filter(
+    (row) => row.categoryId === categoryId && accountIds.includes(row.accountId) && window.has(row.month),
   )
   const months = new Map<string, GatewayDetailMonth>()
 
@@ -63,9 +31,9 @@ export function getCategoryDetail(
   return {
     categoryId,
     months: [...months.values()]
-      .map((month) => ({
-        ...month,
-        transactions: [...month.transactions].sort(
+      .map((item) => ({
+        ...item,
+        transactions: [...item.transactions].sort(
           (a, b) => b.postedAt.localeCompare(a.postedAt) || a.merchant.localeCompare(b.merchant),
         ),
       }))

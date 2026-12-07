@@ -1,8 +1,6 @@
-import { loadJson } from '../lib/load-json.js'
 import type { GatewayOwner } from '../types/gateway.js'
+import { fixtureStore } from './fixture-store.js'
 
-const owner = loadJson<GatewayOwner>(import.meta.url, '../fixtures/customer.json')
-
-export function getOwner(): GatewayOwner {
-  return owner
+export async function getOwner(): Promise<GatewayOwner> {
+  return fixtureStore.owner
 }

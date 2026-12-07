@@ -1,24 +1,13 @@
-import { loadJson } from '../lib/load-json.js'
-import type { GatewayCategoryBucket } from './merge.js'
-import { accountIdsFor } from './account-ids.js'
+import type { GatewayMonthSummary } from '../types/gateway.js'
+import { fixtureStore, requireAccountIds, requireCalendarMonth } from './fixture-store.js'
 import { mergeBuckets } from './merge.js'
 
-export type GatewayMonthSummary = {
-  month: string
-  spendCents: number
-  incomeCents: number
-  categories: GatewayCategoryBucket[]
-}
-
-type StoredMonthSummary = GatewayMonthSummary & {
-  accountId: string
-}
-
-const rows = loadJson<StoredMonthSummary[]>(import.meta.url, '../fixtures/month-summaries.json')
-
-export function getMonthSummary(accountNumber: string, month: string): GatewayMonthSummary {
-  const accountIds = accountIdsFor(accountNumber)
-  const matches = rows.filter((row) => row.month === month && accountIds.includes(row.accountId))
+export async function getMonthSummary(accountNumber: string, month: string): Promise<GatewayMonthSummary> {
+  requireCalendarMonth(month)
+  const accountIds = requireAccountIds(accountNumber)
+  const matches = fixtureStore.monthSummaries.filter(
+    (row) => row.month === month && accountIds.includes(row.accountId),
+  )
 
   return {
     month,

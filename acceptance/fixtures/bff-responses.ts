@@ -1,4 +1,4 @@
-const period = { from: '2026-11-01', to: '2026-11-30' }
+const month = '2026-11'
 
 export const sessionResponse = {
   owner: {
@@ -22,7 +22,8 @@ export const sessionResponse = {
 }
 
 export const overviewResponse = {
-  period,
+  month,
+  basis: 'statement',
   totalSpent: 12500,
   totalInflow: 28000,
   averageSpent: 11800,
@@ -59,7 +60,8 @@ export const overviewResponse = {
 }
 
 export const categoriesResponse = {
-  period,
+  month,
+  basis: 'statement',
   totalSpent: 12500,
   categories: [
     {
@@ -111,34 +113,9 @@ export const categoriesResponse = {
 }
 
 export const transactionsResponse = {
-  period,
-  category: 'groceries',
-  label: 'Groceries',
-  keywords: ['grocery', 'groceries', 'food'],
-  averageSpent: 2300,
-  months: [
-    {
-      month: '2026-09',
-      from: '2026-09-01',
-      to: '2026-09-30',
-      totalSpent: 2100,
-      totalInflow: 0,
-    },
-    {
-      month: '2026-10',
-      from: '2026-10-01',
-      to: '2026-10-31',
-      totalSpent: 2500,
-      totalInflow: 0,
-    },
-    {
-      month: '2026-11',
-      from: '2026-11-01',
-      to: '2026-11-30',
-      totalSpent: 2480,
-      totalInflow: 0,
-    },
-  ],
+  kind: 'list',
+  month,
+  basis: 'posted',
   transactions: [
     {
       id: 'txn_1',

@@ -9,10 +9,7 @@ export type CategoryId =
   | 'income'
   | 'other'
 
-export type PeriodDto = {
-  from: string
-  to: string
-}
+export type SpendBasis = 'statement' | 'posted'
 
 export type OwnerDto = {
   displayName: string
@@ -63,7 +60,8 @@ export type MonthTotalDto = {
 }
 
 export type OverviewDto = {
-  period: PeriodDto
+  month: string
+  basis: 'statement'
   totalSpent: number
   totalInflow: number
   averageSpent: number | null
@@ -71,30 +69,39 @@ export type OverviewDto = {
   categories: SpendCategoryDto[]
 }
 
-export type TransactionsResponseDto = {
-  period: PeriodDto
+export type TransactionListDto = {
+  kind: 'list'
+  month: string
+  basis: 'posted'
   transactions: TransactionDto[]
-  category?: CategoryId
-  label?: string
-  keywords?: string[]
-  averageSpent?: number | null
-  months?: MonthTotalDto[]
 }
 
+export type TransactionCategoryDto = {
+  kind: 'category'
+  month: string
+  basis: 'posted'
+  category: CategoryId
+  label: string
+  keywords: string[]
+  averageSpent: number | null
+  months: MonthTotalDto[]
+  transactions: TransactionDto[]
+}
+
+export type TransactionsResponseDto = TransactionListDto | TransactionCategoryDto
+
 export type CategoriesResponseDto = {
-  period: PeriodDto
+  month: string
+  basis: 'statement'
   totalSpent: number
   categories: CategoryTotalDto[]
 }
 
 export type AccountQuery = {
   accountNumber: string
-  from: string
-  to: string
+  month: string
   limit?: number
 }
-
-export type PeriodQuery = AccountQuery
 
 export type TransactionQuery = AccountQuery & {
   category?: CategoryId

@@ -2,20 +2,16 @@ import { useApp } from '../context/AppContext.tsx'
 import { DropdownSelect } from './DropdownSelect.tsx'
 
 export function PeriodSelect() {
-  const { from, to, options, setPeriod } = useApp()
-  const value = `${from}|${to}`
+  const { month, options, setMonth } = useApp()
 
   return (
     <DropdownSelect
       label="Period"
-      value={value}
-      onChange={(next) => {
-        const [nextFrom, nextTo] = next.split('|')
-        if (nextFrom && nextTo) setPeriod(nextFrom, nextTo)
-      }}
+      value={month}
+      onChange={setMonth}
       data-qa="select-period"
       options={options.map((option) => ({
-        value: `${option.from}|${option.to}`,
+        value: option.month,
         label: option.label,
       }))}
     />

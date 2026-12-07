@@ -1,14 +1,6 @@
-import { loadJson } from '../lib/load-json.js'
-import type { CategoryId } from '../types/dto.js'
+import type { GatewayCatalogueEntry } from '../types/gateway.js'
+import { fixtureStore } from './fixture-store.js'
 
-export type GatewayCatalogueEntry = {
-  id: CategoryId
-  label: string
-  keywords: string[]
-}
-
-const catalogue = loadJson<GatewayCatalogueEntry[]>(import.meta.url, '../fixtures/catalogue.json')
-
-export function getCatalogue(): GatewayCatalogueEntry[] {
-  return catalogue
+export async function getCatalogue(): Promise<GatewayCatalogueEntry[]> {
+  return fixtureStore.catalogue
 }

@@ -43,7 +43,7 @@ export function CategoriesSection() {
               <LoadingState label="Loading categories" />
             ) : null}
             {!categories.loading && topCategories.length === 0 ? (
-              <p>No spending in this period.</p>
+              <p>No spending in this month.</p>
             ) : null}
             {topCategories.length > 0 ? (
               <CategoryChart categories={topCategories} periodQuery={search} />

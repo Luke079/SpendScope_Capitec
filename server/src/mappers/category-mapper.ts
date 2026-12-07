@@ -15,3 +15,10 @@ export const CATEGORY_LABELS: Record<CategoryId, string> = {
 export function labelForCategory(category: CategoryId): string {
   return CATEGORY_LABELS[category]
 }
+
+export function toCategoryId(value: string): CategoryId {
+  if (!(value in CATEGORY_LABELS)) {
+    throw new Error(`Unknown category ${value}`)
+  }
+  return value as CategoryId
+}

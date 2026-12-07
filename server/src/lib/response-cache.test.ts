@@ -16,8 +16,7 @@ describe('response cache', () => {
     let calls = 0
     const key = responseCacheKey('overview', {
       accountNumber: '10504281428',
-      from: '2026-11-01',
-      to: '2026-11-30',
+      month: '2026-11',
     })
 
     const first = await cachedResponse(key, () => {
@@ -34,7 +33,7 @@ describe('response cache', () => {
   })
 
   it('keeps category and search filters in the key', () => {
-    const base = { accountNumber: 'all', from: '2026-11-01', to: '2026-11-30' }
+    const base = { accountNumber: 'all', month: '2026-11' }
     assert.notEqual(
       responseCacheKey('transactions', { ...base, category: 'groceries' }),
       responseCacheKey('transactions', { ...base, q: 'shop' }),

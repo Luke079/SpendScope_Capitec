@@ -1,9 +1,16 @@
-import type { GatewayDetailTransaction } from '../gateways/category-detail.js'
 import type { CategoryId, TransactionDto } from '../types/dto.js'
 import { centsToRand } from './money.js'
 
+type PostedTransaction = {
+  id: string
+  postedAt: string
+  merchant: string
+  description: string
+  amountCents: number
+}
+
 export function toTransactionDto(
-  transaction: GatewayDetailTransaction,
+  transaction: PostedTransaction,
   category: CategoryId,
   categoryLabel: string,
 ): TransactionDto {

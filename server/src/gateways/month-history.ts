@@ -1,27 +1,16 @@
 import { monthsEnding } from '../lib/period.js'
-import { loadJson } from '../lib/load-json.js'
-import type { GatewayCategoryBucket } from './merge.js'
-import { accountIdsFor } from './account-ids.js'
+import type { GatewayHistoryMonth } from '../types/gateway.js'
+import { fixtureStore, requireAccountIds, requireCalendarMonth } from './fixture-store.js'
 import { mergeBuckets } from './merge.js'
 
-export type GatewayHistoryMonth = {
-  month: string
-  spendCents: number
-  incomeCents: number
-  categories: GatewayCategoryBucket[]
-}
-
-type StoredHistoryMonth = GatewayHistoryMonth & {
-  accountId: string
-}
-
-const rows = loadJson<StoredHistoryMonth[]>(import.meta.url, '../fixtures/month-history.json')
-
-export function getMonthHistory(accountNumber: string, month: string): GatewayHistoryMonth[] {
-  const accountIds = accountIdsFor(accountNumber)
+export async function getMonthHistory(accountNumber: string, month: string): Promise<GatewayHistoryMonth[]> {
+  requireCalendarMonth(month)
+  const accountIds = requireAccountIds(accountNumber)
 
   return monthsEnding(month, 6).flatMap((key) => {
-    const matches = rows.filter((row) => row.month === key && accountIds.includes(row.accountId))
+    const matches = fixtureStore.monthHistory.filter(
+      (row) => row.month === key && accountIds.includes(row.accountId),
+    )
     if (matches.length === 0) return []
 
     return [

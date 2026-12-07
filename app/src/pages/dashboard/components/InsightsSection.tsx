@@ -26,7 +26,7 @@ export function InsightsSection() {
       {overview.data && !overview.loading ? (
         <Grid>
           <KpiCard
-            label="Spent"
+            label={overview.data.basis === "statement" ? "Statement spend" : "Spend"}
             value={formatZar(overview.data.totalSpent)}
             hint={hint}
             tone={tone}

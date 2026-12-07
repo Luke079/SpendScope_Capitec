@@ -2,7 +2,7 @@ import type { Request, Response } from 'express'
 import { getAccountDetails } from '../gateways/account-details.js'
 import { getAccountSummaries } from '../gateways/accounts.js'
 import { getOwner } from '../gateways/customer.js'
-import { HttpError } from '../lib/async-handler.js'
+import { asHttpError } from '../lib/async-handler.js'
 import { cachedResponse, refreshRequested } from '../lib/response-cache.js'
 import { toSessionDto } from '../mappers/customer-mapper.js'
 import type { SessionDto } from '../types/dto.js'
@@ -14,15 +14,14 @@ export async function getSession(req: Request, res: Response): Promise<void> {
     })
     res.json(body)
   } catch (error) {
-    if (error instanceof HttpError) throw error
-    throw new HttpError(500, 'Failed to load session')
+    throw asHttpError(error, 'Failed to load session')
   }
 }
 
-export function sessionFor(): SessionDto {
-  const owner = getOwner()
-  const summaries = getAccountSummaries()
-  const details = getAccountDetails()
+export async function sessionFor(): Promise<SessionDto> {
+  const owner = await getOwner()
+  const summaries = await getAccountSummaries()
+  const details = await getAccountDetails()
 
   return toSessionDto(
     owner,

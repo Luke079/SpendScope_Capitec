@@ -4,8 +4,8 @@ import { useSearchParams } from 'react-router-dom'
 import { useAsync } from '../hooks/useAsync.ts'
 import { api, sessionPath } from '../lib/api.ts'
 import {
-  clampPeriod,
-  currentMonthRange,
+  clampMonth,
+  currentMonth,
   monthOptionsFromInception,
   recentMonthOptions,
   type MonthOption,
@@ -20,12 +20,11 @@ type AppContextValue = {
   owner: OwnerDto | null
   accounts: AccountDto[]
   accountNumber: string
-  from: string
-  to: string
+  month: string
   options: MonthOption[]
   query: AccountQuery
   setAccount: (accountNumber: string) => void
-  setPeriod: (from: string, to: string) => void
+  setMonth: (month: string) => void
   retry: () => void
 }
 
@@ -55,31 +54,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return monthOptionsFromInception(inception)
   }, [inception])
 
-  const fallback = options[0] ?? currentMonthRange()
-  const requestedFrom = params.get('from') ?? fallback.from
-  const requestedTo = params.get('to') ?? fallback.to
-  const period = clampPeriod(requestedFrom, requestedTo, options)
+  const fallback = options[0]?.month ?? currentMonth()
+  const month = clampMonth(params.get('month') ?? fallback, options)
 
   useEffect(() => {
     if (!session.data) return
-    if (
-      params.get('account') === accountNumber &&
-      params.get('from') === period.from &&
-      params.get('to') === period.to
-    ) {
-      return
-    }
+    if (params.get('account') === accountNumber && params.get('month') === month) return
     setParams(
       (current) => {
         const next = new URLSearchParams(current)
         next.set('account', accountNumber)
-        next.set('from', period.from)
-        next.set('to', period.to)
+        next.set('month', month)
+        next.delete('from')
+        next.delete('to')
         return next
       },
       { replace: true },
     )
-  }, [accountNumber, params, period.from, period.to, session.data, setParams])
+  }, [accountNumber, month, params, session.data, setParams])
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -89,34 +81,35 @@ export function AppProvider({ children }: { children: ReactNode }) {
       owner: session.data?.owner ?? null,
       accounts,
       accountNumber,
-      from: period.from,
-      to: period.to,
+      month,
       options,
-      query: { accountNumber, from: period.from, to: period.to },
+      query: { accountNumber, month },
       setAccount: (nextAccount) => {
         const nextInception = inceptionFor(nextAccount, accounts)
         const nextOptions = nextInception
           ? monthOptionsFromInception(nextInception)
           : recentMonthOptions(3)
-        const nextPeriod = clampPeriod(period.from, period.to, nextOptions)
+        const nextMonth = clampMonth(month, nextOptions)
         setParams(
           (current) => {
             const next = new URLSearchParams(current)
             next.set('account', nextAccount)
-            next.set('from', nextPeriod.from)
-            next.set('to', nextPeriod.to)
+            next.set('month', nextMonth)
+            next.delete('from')
+            next.delete('to')
             return next
           },
           { replace: true },
         )
       },
-      setPeriod: (nextFrom, nextTo) => {
+      setMonth: (nextMonth) => {
         setParams(
           (current) => {
             const next = new URLSearchParams(current)
             next.set('account', accountNumber)
-            next.set('from', nextFrom)
-            next.set('to', nextTo)
+            next.set('month', nextMonth)
+            next.delete('from')
+            next.delete('to')
             return next
           },
           { replace: true },
@@ -127,9 +120,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [
       accountNumber,
       accounts,
+      month,
       options,
-      period.from,
-      period.to,
       session.data,
       session.error,
       session.loading,

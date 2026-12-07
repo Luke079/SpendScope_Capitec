@@ -1,8 +1,6 @@
-import { loadJson } from '../lib/load-json.js'
 import type { GatewayAccountDetail } from '../types/gateway.js'
+import { fixtureStore } from './fixture-store.js'
 
-const details = loadJson<GatewayAccountDetail[]>(import.meta.url, '../fixtures/account-details.json')
-
-export function getAccountDetails(): GatewayAccountDetail[] {
-  return details
+export async function getAccountDetails(): Promise<GatewayAccountDetail[]> {
+  return fixtureStore.accountDetails
 }

@@ -69,8 +69,7 @@ export function TransactionsPage() {
         if (value) next.set(key, value);
         else next.delete(key);
         next.set("account", query.accountNumber);
-        next.set("from", query.from);
-        next.set("to", query.to);
+        next.set("month", query.month);
         return next;
       },
       { replace: true },
@@ -126,7 +125,7 @@ export function TransactionsPage() {
       {!loading && !error && data?.transactions.length === 0 ? (
         <EmptyState message="No transactions match these filters." />
       ) : null}
-      {!loading && data?.category && data.months ? (
+      {!loading && data?.kind === "category" ? (
         <Panel>
           <PanelHeader>
             <h2>{data.label}</h2>
@@ -141,10 +140,8 @@ export function TransactionsPage() {
             {data.averageSpent == null ? "—" : formatZar(data.averageSpent)}
           </p>
           <p style={{ color: theme.colors.muted, marginTop: 8, marginBottom: 12 }}>
-            Usual month
-            {data.keywords && data.keywords.length > 0
-              ? ` · ${data.keywords.join(", ")}`
-              : ""}
+            Posted in this category · usual month
+            {data.keywords.length > 0 ? ` · ${data.keywords.join(", ")}` : ""}
           </p>
           <MonthList>
             {data.months.map((month) => (

@@ -1,11 +1,4 @@
-import type { CategoryId } from '../types/dto.js'
-
-export type GatewayCategoryBucket = {
-  categoryId: CategoryId
-  spendCents: number
-  incomeCents: number
-  transactionCount: number
-}
+import type { CategoryId, GatewayCategoryBucket } from '../types/gateway.js'
 
 export function mergeBuckets(groups: GatewayCategoryBucket[][]): GatewayCategoryBucket[] {
   const totals = new Map<CategoryId, GatewayCategoryBucket>()

@@ -1,4 +1,3 @@
-import { loadCached, type CacheRead } from './request-cache.ts'
 import type {
   AccountQuery,
   CategoriesResponseDto,
@@ -7,6 +6,7 @@ import type {
   TransactionQuery,
   TransactionsResponseDto,
 } from '../types/api.ts'
+import { loadCached, type CacheRead } from './request-cache.ts'
 
 class ApiError extends Error {
   readonly status: number
@@ -35,16 +35,14 @@ export function sessionPath(): string {
 export function overviewPath(query: AccountQuery): string {
   return `/api/overview${toSearch({
     accountNumber: query.accountNumber,
-    from: query.from,
-    to: query.to,
+    month: query.month,
   })}`
 }
 
 export function categoriesPath(query: AccountQuery): string {
   return `/api/categories${toSearch({
     accountNumber: query.accountNumber,
-    from: query.from,
-    to: query.to,
+    month: query.month,
     limit: query.limit,
   })}`
 }
@@ -52,8 +50,7 @@ export function categoriesPath(query: AccountQuery): string {
 export function transactionsPath(query: TransactionQuery): string {
   return `/api/transactions${toSearch({
     accountNumber: query.accountNumber,
-    from: query.from,
-    to: query.to,
+    month: query.month,
     category: query.category,
     q: query.q,
     limit: query.limit,

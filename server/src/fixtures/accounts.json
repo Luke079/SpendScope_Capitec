@@ -1,12 +1,14 @@
 [
   {
     "customerId": "cust_thandi_nkosi",
+    "accountId": "acc_global_one",
     "accountNumber": "10504281428",
     "accountName": "Global One",
     "product": "Transactional"
   },
   {
     "customerId": "cust_thandi_nkosi",
+    "accountId": "acc_live_better",
     "accountNumber": "10509876543",
     "accountName": "Live Better",
     "product": "Savings"

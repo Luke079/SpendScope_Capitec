@@ -1,13 +1,14 @@
 import type { Request, Response } from 'express'
 import { getCatalogue } from '../gateways/catalogue.js'
 import { getCategoryDetail } from '../gateways/category-detail.js'
-import { HttpError } from '../lib/async-handler.js'
-import { monthContaining, monthsEnding } from '../lib/period.js'
+import { listTransactions } from '../gateways/transactions.js'
+import { HttpError, asHttpError } from '../lib/async-handler.js'
 import { readQuery, type ScreenQuery } from '../lib/query.js'
 import { cachedResponse, refreshRequested, responseCacheKey } from '../lib/response-cache.js'
 import { averageCurrency } from '../mappers/money.js'
 import { toMonthTotal } from '../mappers/spend-categories.js'
 import { toTransactionDto } from '../mappers/transaction-mapper.js'
+import { toCategoryId } from '../mappers/category-mapper.js'
 import type { TransactionsResponseDto } from '../types/dto.js'
 
 export async function getTransactions(req: Request, res: Response): Promise<void> {
@@ -20,34 +21,32 @@ export async function getTransactions(req: Request, res: Response): Promise<void
     )
     res.json(body)
   } catch (error) {
-    if (error instanceof HttpError) throw error
-    throw new HttpError(500, 'Failed to load transactions')
+    throw asHttpError(error, 'Failed to load transactions')
   }
 }
 
-export function transactionsFor(query: ScreenQuery): TransactionsResponseDto {
-  const { accountNumber, from, to, category, q, limit } = query
-  if (!category) return recentTransactions(query)
+export async function transactionsFor(query: ScreenQuery): Promise<TransactionsResponseDto> {
+  const { accountNumber, month, category, q, limit } = query
+  if (!category) return listFor(query)
 
-  const entry = getCatalogue().find((item) => item.id === category)
+  const catalogue = await getCatalogue()
+  const entry = catalogue.find((item) => item.id === category)
   if (!entry) throw new HttpError(400, 'Unknown category')
 
-  const month = from.slice(0, 7)
-  const monthWindow = monthsEnding(month, 6)
-  const rangeStart = monthContaining(`${monthWindow[0]}-01`)
-  const rangeEnd = monthContaining(`${monthWindow[monthWindow.length - 1]}-01`)
-  const detail = getCategoryDetail(accountNumber, entry.id, rangeStart.from, rangeEnd.to)
+  const detail = await getCategoryDetail(accountNumber, entry.id, month)
   const months = detail.months.map((item) => toMonthTotal(item.month, item.spendCents, item.incomeCents))
   const selected = detail.months.find((item) => item.month === month)
   let transactions = (selected?.transactions ?? [])
-    .map((transaction) => toTransactionDto(transaction, entry.id, entry.label))
+    .map((transaction) => toTransactionDto(transaction, toCategoryId(entry.id), entry.label))
     .filter((transaction) => matchesSearch(transaction.merchant, transaction.description, entry.keywords, q))
 
   if (limit) transactions = transactions.slice(0, limit)
 
   return {
-    period: { from, to },
-    category: entry.id,
+    kind: 'category',
+    month,
+    basis: 'posted',
+    category: toCategoryId(entry.id),
     label: entry.label,
     keywords: entry.keywords,
     averageSpent: averageCurrency(
@@ -58,22 +57,28 @@ export function transactionsFor(query: ScreenQuery): TransactionsResponseDto {
   }
 }
 
-function recentTransactions(query: ScreenQuery): TransactionsResponseDto {
-  const { accountNumber, from, to, q, limit } = query
-  const month = from.slice(0, 7)
-  const transactions = getCatalogue().flatMap((entry) => {
-    const detail = getCategoryDetail(accountNumber, entry.id, from, to)
-    const selected = detail.months.find((item) => item.month === month)
-    return (selected?.transactions ?? [])
-      .map((transaction) => toTransactionDto(transaction, entry.id, entry.label))
-      .filter((transaction) => matchesSearch(transaction.merchant, transaction.description, entry.keywords, q))
-  })
+async function listFor(query: ScreenQuery): Promise<TransactionsResponseDto> {
+  const { accountNumber, month, q, limit } = query
+  const catalogue = new Map((await getCatalogue()).map((entry) => [entry.id, entry]))
+  let transactions = (await listTransactions(accountNumber, month))
+    .map((transaction) => {
+      const entry = catalogue.get(transaction.categoryId)
+      const category = toCategoryId(transaction.categoryId)
+      return {
+        dto: toTransactionDto(transaction, category, entry?.label ?? category),
+        keywords: entry?.keywords ?? [],
+      }
+    })
+    .filter((item) => matchesSearch(item.dto.merchant, item.dto.description, item.keywords, q))
+    .map((item) => item.dto)
 
-  transactions.sort((a, b) => b.date.localeCompare(a.date) || a.merchant.localeCompare(b.merchant))
+  if (limit) transactions = transactions.slice(0, limit)
 
   return {
-    period: { from, to },
-    transactions: limit ? transactions.slice(0, limit) : transactions,
+    kind: 'list',
+    month,
+    basis: 'posted',
+    transactions,
   }
 }
 
