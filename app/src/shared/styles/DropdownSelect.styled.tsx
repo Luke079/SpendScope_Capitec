@@ -11,20 +11,21 @@ const fadeIn = keyframes`
   }
 `
 
-export const Wrap = styled.div<{ $open: boolean }>`
+export const Wrap = styled.div<{ $open: boolean; $stretch?: boolean }>`
   position: relative;
-  min-width: 180px;
+  min-width: ${({ $stretch }) => ($stretch ? '0' : '180px')};
+  flex: ${({ $stretch }) => ($stretch ? '1' : '0 0 auto')};
   z-index: ${({ $open }) => ($open ? 2 : 0)};
 `
 
-export const Trigger = styled.button<{ $open: boolean }>`
+export const Trigger = styled.button<{ $open: boolean; $stretch?: boolean }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-width: 180px;
-  max-width: 260px;
+  min-width: ${({ $stretch }) => ($stretch ? '0' : '180px')};
+  max-width: ${({ $stretch }) => ($stretch ? 'none' : '260px')};
   border: 1px solid
     ${({ theme, $open }) => ($open ? theme.colors.navyMid : theme.colors.line)};
   background: ${({ theme }) => theme.colors.white};

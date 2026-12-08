@@ -6,6 +6,7 @@ import {
   EmptyState,
   LoadingState,
 } from "../../shared/StatusState.tsx";
+import { DropdownSelect } from "../../shared/DropdownSelect.tsx";
 import { TransactionTable } from "../../shared/TransactionTable.tsx";
 import { useApp } from "../../context/AppContext.tsx";
 import { useTransactions } from "../../hooks/useTransactions.ts";
@@ -25,7 +26,6 @@ import {
   Filters,
   MonthLine,
   MonthList,
-  SelectControl,
 } from "./Transactions.styled.tsx";
 
 const CATEGORY_OPTIONS: Array<{ value: "" | CategoryId; label: string }> = [
@@ -103,20 +103,14 @@ export function TransactionsPage() {
               data-qa="input-search"
             />
           </Field>
-          <Field>
-            Category
-            <SelectControl
-              value={category ?? ""}
-              onChange={(event) => updateParam("category", event.target.value)}
-              data-qa="select-category"
-            >
-              {CATEGORY_OPTIONS.map((option) => (
-                <option key={option.label} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </SelectControl>
-          </Field>
+          <DropdownSelect
+            label="Category"
+            value={category ?? ""}
+            options={CATEGORY_OPTIONS}
+            onChange={(value) => updateParam("category", value)}
+            stretch
+            data-qa="select-category"
+          />
         </Filters>
       </Panel>
 
@@ -139,7 +133,13 @@ export function TransactionsPage() {
           >
             {data.averageSpent == null ? "—" : formatZar(data.averageSpent)}
           </p>
-          <p style={{ color: theme.colors.muted, marginTop: 8, marginBottom: 12 }}>
+          <p
+            style={{
+              color: theme.colors.muted,
+              marginTop: 8,
+              marginBottom: 12,
+            }}
+          >
             Posted in this category · usual month
             {data.keywords.length > 0 ? ` · ${data.keywords.join(", ")}` : ""}
           </p>
@@ -158,6 +158,8 @@ export function TransactionsPage() {
           <TransactionTable
             transactions={data.transactions}
             periodQuery={search}
+            isScrollable
+            maxHeight="720px"
           />
         </Panel>
       ) : null}

@@ -2,6 +2,7 @@ import styled from 'styled-components'
 
 export const Filters = styled.form`
   display: flex;
+  align-items: flex-end;
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 8px;
@@ -46,12 +47,4 @@ export const MonthLine = styled.div`
   span {
     color: ${({ theme }) => theme.colors.muted};
   }
-`
-
-export const SelectControl = styled.select`
-  border: 1px solid ${({ theme }) => theme.colors.line};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  padding: 10px 12px;
-  background: ${({ theme }) => theme.colors.white};
-  color: ${({ theme }) => theme.colors.ink};
 `

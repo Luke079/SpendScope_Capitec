@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
-import styled from 'styled-components'
-import { formatDay, formatZar, formatZarAbs } from '../lib/format.ts'
-import type { TransactionDto } from '../types/api.ts'
-import { CategoryPill } from './CategoryPill.tsx'
+import { Link } from "react-router-dom";
+import styled, { css } from "styled-components";
+import { formatDay, formatZar, formatZarAbs } from "../lib/format.ts";
+import type { TransactionDto } from "../types/api.ts";
+import { CategoryPill } from "./CategoryPill.tsx";
 
 const Table = styled.table`
   width: 100%;
@@ -26,7 +26,7 @@ const Table = styled.table`
   tr:hover td {
     background: ${({ theme }) => theme.colors.paper};
   }
-`
+`;
 
 const Merchant = styled.div`
   font-weight: 600;
@@ -37,29 +37,40 @@ const Merchant = styled.div`
     color: ${({ theme }) => theme.colors.muted};
     font-size: 12px;
   }
-`
+`;
 
 const Amount = styled.span<{ $income: boolean }>`
   font-weight: 700;
-  color: ${({ theme, $income }) => ($income ? theme.colors.liveHover : theme.colors.ink)};
+  color: ${({ theme, $income }) =>
+    $income ? theme.colors.liveHover : theme.colors.ink};
   white-space: nowrap;
-`
+`;
 
-const Wrap = styled.div`
+const Wrap = styled.div<{ $isScrollable: boolean; $maxHeight: string }>`
   overflow-x: auto;
-`
+  ${({ $isScrollable, $maxHeight }) =>
+    $isScrollable &&
+    css`
+      max-height: ${$maxHeight};
+      overflow-y: auto;
+    `}
+`;
 
 export function TransactionTable({
   transactions,
   periodQuery,
   showAccount = false,
+  isScrollable = false,
+  maxHeight = "480px",
 }: {
-  transactions: TransactionDto[]
-  periodQuery: string
-  showAccount?: boolean
+  transactions: TransactionDto[];
+  periodQuery: string;
+  showAccount?: boolean;
+  isScrollable?: boolean;
+  maxHeight?: string;
 }) {
   return (
-    <Wrap>
+    <Wrap $isScrollable={isScrollable} $maxHeight={maxHeight}>
       <Table>
         <thead>
           <tr>
@@ -84,14 +95,19 @@ export function TransactionTable({
               <td>
                 <Link
                   to={`/transactions?${periodQuery}&category=${txn.category}`}
-                  style={{ textDecoration: 'none' }}
+                  style={{ textDecoration: "none" }}
                 >
-                  <CategoryPill category={txn.category} label={txn.categoryLabel} />
+                  <CategoryPill
+                    category={txn.category}
+                    label={txn.categoryLabel}
+                  />
                 </Link>
               </td>
               <td>
                 <Amount $income={txn.amount > 0}>
-                  {txn.amount > 0 ? `+${formatZar(txn.amount)}` : `-${formatZarAbs(txn.amount)}`}
+                  {txn.amount > 0
+                    ? `+${formatZar(txn.amount)}`
+                    : `-${formatZarAbs(txn.amount)}`}
                 </Amount>
               </td>
             </tr>
@@ -99,5 +115,5 @@ export function TransactionTable({
         </tbody>
       </Table>
     </Wrap>
-  )
+  );
 }

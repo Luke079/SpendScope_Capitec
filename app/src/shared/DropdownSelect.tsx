@@ -21,12 +21,14 @@ export function DropdownSelect({
   value,
   options,
   onChange,
+  stretch = false,
   'data-qa': dataQa,
 }: {
   label: string
   value: string
   options: DropdownOption[]
   onChange: (value: string) => void
+  stretch?: boolean
   'data-qa'?: string
 }) {
   const listId = useId()
@@ -104,14 +106,15 @@ export function DropdownSelect({
   }
 
   return (
-    <Field>
+    <Field $stretch={stretch}>
       <Label id={labelId} aria-hidden="true">
         {label}
       </Label>
-      <Wrap ref={wrapRef} $open={open}>
+      <Wrap ref={wrapRef} $open={open} $stretch={stretch}>
         <Trigger
           type="button"
           $open={open}
+          $stretch={stretch}
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={listId}
