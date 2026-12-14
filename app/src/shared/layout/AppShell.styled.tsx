@@ -37,7 +37,7 @@ export const Brand = styled.div`
 export const BrandName = styled(Link)`
   color: inherit;
   text-decoration: none;
-  font-size: 20px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -71,7 +71,7 @@ export const PoweredBy = styled.div`
 
 export const CapitecLogo = styled.img`
   display: block;
-  height: 44px;
+  height: 26px;
   width: auto;
   flex-shrink: 0;
 `

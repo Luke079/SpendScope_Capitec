@@ -29,7 +29,7 @@ export function AppShell() {
           </BrandName>
           <PoweredBy>
             <span>powered by</span>
-            <CapitecLogo src={capitecLogo} alt="Capitec Bank" width={300} height={52} />
+            <CapitecLogo src={capitecLogo} alt="Capitec Bank" width={150} height={26} />
           </PoweredBy>
         </Brand>
         {app.ready ? (
