@@ -1,0 +1,73 @@
+{
+  "month": "2026-11",
+  "basis": "statement",
+  "totalSpent": 12500,
+  "categories": [
+    {
+      "category": "housing",
+      "label": "Housing",
+      "amount": 6500,
+      "count": 1,
+      "percent": 52,
+      "averageSpent": 6400,
+      "keywords": [
+        "rent",
+        "levy",
+        "bond"
+      ]
+    },
+    {
+      "category": "groceries",
+      "label": "Groceries",
+      "amount": 2500,
+      "count": 8,
+      "percent": 20,
+      "averageSpent": 2300,
+      "keywords": [
+        "grocery",
+        "groceries",
+        "food"
+      ]
+    },
+    {
+      "category": "transport",
+      "label": "Transport",
+      "amount": 1800,
+      "count": 6,
+      "percent": 14.4,
+      "averageSpent": 1600,
+      "keywords": [
+        "fuel",
+        "petrol",
+        "trip",
+        "taxi"
+      ]
+    },
+    {
+      "category": "eatingOut",
+      "label": "Eating out",
+      "amount": 1000,
+      "count": 4,
+      "percent": 8,
+      "averageSpent": 900,
+      "keywords": [
+        "lunch",
+        "dinner",
+        "restaurant",
+        "coffee"
+      ]
+    },
+    {
+      "category": "subscriptions",
+      "label": "Subscriptions",
+      "amount": 700,
+      "count": 3,
+      "percent": 5.6,
+      "averageSpent": 650,
+      "keywords": [
+        "subscription",
+        "streaming"
+      ]
+    }
+  ]
+}

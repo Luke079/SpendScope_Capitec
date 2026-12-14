@@ -1,0 +1,20 @@
+{
+  "owner": {
+    "displayName": "Thandi Nkosi",
+    "firstName": "Thandi"
+  },
+  "accounts": [
+    {
+      "accountNumber": "10504281428",
+      "maskedNumber": "•••• 1428",
+      "accountName": "Global One",
+      "inceptionDate": "2026-01-15"
+    },
+    {
+      "accountNumber": "10509876543",
+      "maskedNumber": "•••• 6543",
+      "accountName": "Live Better",
+      "inceptionDate": "2026-10-01"
+    }
+  ]
+}

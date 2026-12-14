@@ -1,6 +1,14 @@
 import path from 'node:path'
 import puppeteer, { type Browser, type HTTPRequest, type Page } from 'puppeteer'
-import { bffMocks } from '../fixtures/bff-responses'
+import { loadFixtures } from './loadFixtures'
+
+const fixtures = loadFixtures(['session', 'overview', 'categories', 'transactions'] as const)
+const bffMocks: Record<string, unknown> = {
+  '/api/session': fixtures.session,
+  '/api/overview': fixtures.overview,
+  '/api/categories': fixtures.categories,
+  '/api/transactions': fixtures.transactions,
+}
 
 export const BASE_URL = process.env.BASE_URL ?? 'http://localhost:5173'
 export const WORKSPACE_SEARCH = 'account=all&month=2026-11'
