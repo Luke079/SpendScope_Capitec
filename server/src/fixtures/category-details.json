@@ -119,6 +119,29 @@
   },
   {
     "accountId": "acc_global_one",
+    "month": "2026-12",
+    "categoryId": "eatingOut",
+    "spendCents": 27965,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_084",
+        "postedAt": "2026-12-09T08:44:00.000Z",
+        "merchant": "Vida e Caffè",
+        "description": "Coffee",
+        "amountCents": -6475
+      },
+      {
+        "id": "txn_081",
+        "postedAt": "2026-12-06T12:35:00.000Z",
+        "merchant": "Nando's",
+        "description": "Lunch",
+        "amountCents": -21490
+      }
+    ]
+  },
+  {
+    "accountId": "acc_global_one",
     "month": "2026-09",
     "categoryId": "groceries",
     "spendCents": 236045,
@@ -258,6 +281,29 @@
   },
   {
     "accountId": "acc_global_one",
+    "month": "2026-12",
+    "categoryId": "groceries",
+    "spendCents": 98120,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_083",
+        "postedAt": "2026-12-08T16:05:00.000Z",
+        "merchant": "Woolworths Sandton",
+        "description": "Groceries",
+        "amountCents": -41875
+      },
+      {
+        "id": "txn_077",
+        "postedAt": "2026-12-02T17:22:00.000Z",
+        "merchant": "Checkers Hyper",
+        "description": "Groceries",
+        "amountCents": -56245
+      }
+    ]
+  },
+  {
+    "accountId": "acc_global_one",
     "month": "2026-09",
     "categoryId": "health",
     "spendCents": 23080,
@@ -313,6 +359,22 @@
   },
   {
     "accountId": "acc_global_one",
+    "month": "2026-12",
+    "categoryId": "health",
+    "spendCents": 9860,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_080",
+        "postedAt": "2026-12-05T11:14:00.000Z",
+        "merchant": "Clicks Rosebank",
+        "description": "Toiletries",
+        "amountCents": -9860
+      }
+    ]
+  },
+  {
+    "accountId": "acc_global_one",
     "month": "2026-09",
     "categoryId": "housing",
     "spendCents": 850000,
@@ -353,6 +415,22 @@
       {
         "id": "txn_048",
         "postedAt": "2026-11-01T06:01:00.000Z",
+        "merchant": "City Property Group",
+        "description": "Rent — Sandton apartment",
+        "amountCents": -850000
+      }
+    ]
+  },
+  {
+    "accountId": "acc_global_one",
+    "month": "2026-12",
+    "categoryId": "housing",
+    "spendCents": 850000,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_076",
+        "postedAt": "2026-12-01T06:01:00.000Z",
         "merchant": "City Property Group",
         "description": "Rent — Sandton apartment",
         "amountCents": -850000
@@ -420,6 +498,22 @@
         "merchant": "Takealot",
         "description": "Headphones",
         "amountCents": -89900
+      }
+    ]
+  },
+  {
+    "accountId": "acc_global_one",
+    "month": "2026-12",
+    "categoryId": "shopping",
+    "spendCents": 18940,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_082",
+        "postedAt": "2026-12-07T14:20:00.000Z",
+        "merchant": "Takealot",
+        "description": "Phone charger",
+        "amountCents": -18940
       }
     ]
   },
@@ -653,6 +747,36 @@
     ]
   },
   {
+    "accountId": "acc_global_one",
+    "month": "2026-12",
+    "categoryId": "transport",
+    "spendCents": 151575,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_085",
+        "postedAt": "2026-12-09T07:18:00.000Z",
+        "merchant": "Shell",
+        "description": "Petrol",
+        "amountCents": -64185
+      },
+      {
+        "id": "txn_079",
+        "postedAt": "2026-12-04T07:40:00.000Z",
+        "merchant": "Engen",
+        "description": "Petrol",
+        "amountCents": -78640
+      },
+      {
+        "id": "txn_078",
+        "postedAt": "2026-12-03T08:11:00.000Z",
+        "merchant": "Uber",
+        "description": "Trip to office",
+        "amountCents": -8750
+      }
+    ]
+  },
+  {
     "accountId": "acc_live_better",
     "month": "2026-10",
     "categoryId": "eatingOut",
@@ -686,6 +810,22 @@
   },
   {
     "accountId": "acc_live_better",
+    "month": "2026-12",
+    "categoryId": "groceries",
+    "spendCents": 7425,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_086",
+        "postedAt": "2026-12-03T09:12:00.000Z",
+        "merchant": "Pick n Pay Express",
+        "description": "Milk and bread",
+        "amountCents": -7425
+      }
+    ]
+  },
+  {
+    "accountId": "acc_live_better",
     "month": "2026-10",
     "categoryId": "health",
     "spendCents": 26680,
@@ -713,6 +853,22 @@
         "merchant": "Discovery Vitality",
         "description": "Pharmacy claim copay",
         "amountCents": -9520
+      }
+    ]
+  },
+  {
+    "accountId": "acc_live_better",
+    "month": "2026-12",
+    "categoryId": "health",
+    "spendCents": 6835,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_087",
+        "postedAt": "2026-12-07T08:40:00.000Z",
+        "merchant": "Clicks",
+        "description": "Vitamins",
+        "amountCents": -6835
       }
     ]
   },
@@ -791,6 +947,22 @@
         "merchant": "Takealot",
         "description": "Kitchen mixer",
         "amountCents": -74900
+      }
+    ]
+  },
+  {
+    "accountId": "acc_live_better",
+    "month": "2026-12",
+    "categoryId": "shopping",
+    "spendCents": 12935,
+    "incomeCents": 0,
+    "transactions": [
+      {
+        "id": "txn_088",
+        "postedAt": "2026-12-09T18:40:00.000Z",
+        "merchant": "Mr Price Sport",
+        "description": "Socks",
+        "amountCents": -12935
       }
     ]
   }
